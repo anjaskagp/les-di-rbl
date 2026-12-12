@@ -1,0 +1,2052 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Kuis HPLC</title>
+  <!-- Non-Blocking Font Load -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <!-- Non-Blocking Tone.js CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js" defer></script>
+
+  <style>
+    /* =====================================================================
+       1. ZERO-BLOCKING INTERNAL CSS (INSTANT FIRST PAINT < 0.5 DETIK)
+       Tema Gradasi Ungu Akademik Sarjana Farmasi (Light Theme Only)
+       ===================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg-gradient: linear-gradient(135deg, #F5F3FF 0%, #EDE9FE 50%, #F3E8FF 100%);
+      --purple-gradient: linear-gradient(135deg, #7C3AED 0%, #6D28D9 50%, #9333EA 100%);
+      --purple-gradient-hover: linear-gradient(135deg, #6D28D9 0%, #5B21B6 50%, #7E22CE 100%);
+      --border-lavender: #DDD6FE;
+      --text-primary: #1E1B4B;
+      --text-slate: #334155;
+      --text-muted: #64748B;
+      --purple-dark: #4C1D95;
+      --purple-accent: #6D28D9;
+      --purple-soft: #F5F3FF;
+    }
+
+    html, body {
+      width: 100% !important;
+      max-width: 100% !important;
+      height: 100vh !important;
+      height: 100dvh !important;
+      max-height: 100vh !important;
+      max-height: 100dvh !important;
+      overflow: hidden !important;
+      overflow-x: hidden !important;
+      background: #F5F3FF !important;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+      color: var(--text-primary);
+      -webkit-text-size-adjust: 100%;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .hidden { display: none !important; }
+    .flex { display: flex !important; }
+
+    /* Kontainer Root 3-Bagian (Sticky Header, Scrollable Body, Sticky Footer) */
+    #hplc-quiz-app-root {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      max-width: 100vw;
+      height: 100vh;
+      height: 100dvh;
+      max-height: 100vh;
+      max-height: 100dvh;
+      z-index: 999999;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      background: var(--bg-gradient);
+    }
+
+    .screen-shell {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      height: 100%;
+      min-height: 0;
+    }
+
+    .container-inner {
+      width: 100%;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    @media (min-width: 1024px) {
+      .container-inner { max-width: 840px; }
+    }
+
+    /* Sticky Header */
+    .app-header {
+      flex-shrink: 0;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.96);
+      border-bottom: 1px solid var(--border-lavender);
+      box-shadow: 0 1px 3px rgba(109, 40, 217, 0.05);
+      z-index: 30;
+    }
+
+    .header-top-strip {
+      background: rgba(245, 243, 255, 0.92);
+      border-bottom: 1px solid rgba(221, 214, 254, 0.75);
+    }
+
+    .header-row {
+      padding: 0.55rem 0.875rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+    @media (min-width: 640px) {
+      .header-row { padding: 0.65rem 1.5rem; }
+    }
+
+    .header-strip-row {
+      padding: 0.35rem 0.875rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      font-size: 0.72rem;
+      color: #5B21B6;
+    }
+    @media (min-width: 640px) {
+      .header-strip-row { padding: 0.4rem 1.5rem; font-size: 0.75rem; }
+    }
+
+    .clock-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.38rem 0.75rem;
+      border-radius: 9999px;
+      background: var(--purple-soft);
+      color: #5B21B6;
+      border: 1px solid var(--border-lavender);
+      font-size: 0.72rem;
+      font-weight: 500;
+      min-width: 0;
+    }
+    @media (min-width: 640px) {
+      .clock-pill { font-size: 0.78rem; }
+    }
+
+    .global-wib-clock {
+      font-variant-numeric: tabular-nums;
+      overflow-wrap: break-word;
+      word-break: break-word;
+      line-height: 1.3;
+    }
+
+    .icon-btn {
+      min-width: 40px;
+      min-height: 40px;
+      padding: 0.45rem;
+      border-radius: 0.75rem;
+      background: rgba(245, 243, 255, 0.9);
+      border: 1px solid var(--border-lavender);
+      color: var(--purple-accent);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: background-color 0.15s ease;
+    }
+    .icon-btn:hover { background: #EDE9FE; }
+
+    /* Scrollable Main Content */
+    .scrollable-main-area {
+      flex: 1 1 auto;
+      min-height: 0;
+      width: 100%;
+      overflow-y: auto;
+      overflow-x: hidden;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior-y: contain;
+      padding: 1rem 0.875rem calc(1.5rem + env(safe-area-inset-bottom, 16px));
+      display: flex;
+      flex-direction: column;
+    }
+    @media (min-width: 640px) {
+      .scrollable-main-area { padding: 1.75rem 1.5rem; }
+    }
+
+    .scrollable-main-area::-webkit-scrollbar { width: 6px; }
+    .scrollable-main-area::-webkit-scrollbar-track { background: transparent; }
+    .scrollable-main-area::-webkit-scrollbar-thumb { background: #C4B5FD; border-radius: 9999px; }
+
+    /* Card Utama */
+    .main-card {
+      width: 100%;
+      margin: auto;
+      background: #FFFFFF;
+      border-radius: 1.25rem;
+      border: 1px solid var(--border-lavender);
+      box-shadow: 0 12px 28px -6px rgba(109, 40, 217, 0.12);
+      padding: 1.25rem;
+    }
+    @media (min-width: 640px) {
+      .main-card { padding: 2rem; }
+    }
+
+    /* Start Screen Header */
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      margin-bottom: 1.35rem;
+    }
+    .brand-icon-box {
+      width: 3.1rem;
+      height: 3.1rem;
+      border-radius: 1rem;
+      background: var(--purple-gradient);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 6px 14px rgba(124, 58, 237, 0.28);
+    }
+    .brand-title {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: #0F172A;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+    @media (min-width: 640px) {
+      .brand-title { font-size: 1.75rem; }
+    }
+    .brand-sub {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--purple-accent);
+      margin-top: 0.2rem;
+    }
+
+    /* Grid 2 Kolom (Petunjuk & Larangan / Form Input) */
+    .two-col-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.9rem;
+      margin-bottom: 1.35rem;
+    }
+    @media (min-width: 768px) {
+      .two-col-grid { grid-template-columns: 1fr 1fr; gap: 1rem; }
+    }
+
+    .info-box-purple {
+      background: rgba(245, 243, 255, 0.88);
+      border: 1px solid var(--border-lavender);
+      border-radius: 1rem;
+      padding: 0.95rem 1rem;
+    }
+    .info-box-rose {
+      background: rgba(255, 241, 242, 0.72);
+      border: 1px solid #FECDD3;
+      border-radius: 1rem;
+      padding: 0.95rem 1rem;
+    }
+    .info-title-purple, .info-title-rose {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+    .info-title-purple { color: #4C1D95; }
+    .info-title-rose { color: #881337; }
+
+    .info-list {
+      margin-left: 1.15rem;
+      font-size: 0.77rem;
+      color: var(--text-slate);
+      line-height: 1.55;
+    }
+    .info-list li + li { margin-top: 0.32rem; }
+
+    /* Form Controls */
+    .form-label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--text-slate);
+      margin-bottom: 0.4rem;
+    }
+    .form-input {
+      width: 100%;
+      min-height: 48px;
+      padding: 0.75rem 0.95rem;
+      border-radius: 0.75rem;
+      border: 1px solid var(--border-lavender);
+      background: rgba(245, 243, 255, 0.45);
+      color: #1E293B;
+      font-size: 0.88rem;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.15s, background-color 0.15s, box-shadow 0.15s;
+    }
+    .form-input:focus {
+      background: #FFFFFF;
+      border-color: #7C3AED;
+      box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.15);
+    }
+
+    .btn-primary {
+      width: 100%;
+      min-height: 50px;
+      padding: 0.85rem 1.25rem;
+      border: none;
+      border-radius: 0.85rem;
+      background: var(--purple-gradient);
+      color: #FFFFFF;
+      font-size: 0.92rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      box-shadow: 0 8px 18px -4px rgba(124, 58, 237, 0.38);
+      transition: opacity 0.15s, transform 0.1s;
+    }
+    .btn-primary:hover:not(:disabled) { background: var(--purple-gradient-hover); }
+    .btn-primary:disabled {
+      background: #E2E8F0;
+      color: #94A3B8;
+      box-shadow: none;
+      cursor: not-allowed;
+    }
+
+    /* Quiz Header Controls */
+    .quiz-ctrl-row {
+      padding: 0.55rem 0.875rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+    @media (min-width: 640px) {
+      .quiz-ctrl-row { flex-wrap: nowrap; padding: 0.65rem 1.5rem; }
+    }
+
+    .student-badge {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      min-width: 0;
+      flex: 1 1 100%;
+    }
+    @media (min-width: 640px) {
+      .student-badge { flex: 1 1 auto; }
+    }
+
+    .avatar-circle {
+      width: 2.1rem;
+      height: 2.1rem;
+      border-radius: 0.7rem;
+      background: var(--purple-gradient);
+      color: #FFFFFF;
+      font-weight: 600;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .truncate-text {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .quiz-actions-group {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.45rem;
+      width: 100%;
+    }
+    @media (min-width: 640px) {
+      .quiz-actions-group { width: auto; justify-content: flex-end; }
+    }
+
+    .timer-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.38rem;
+      min-height: 38px;
+      padding: 0.35rem 0.75rem;
+      border-radius: 0.75rem;
+      background: var(--purple-soft);
+      border: 1px solid var(--border-lavender);
+      color: #5B21B6;
+      font-size: 0.82rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+    .timer-pill.warning {
+      background: #FFF1F2;
+      border-color: #FECDD3;
+      color: #E11D48;
+      animation: pulseWarn 1s infinite ease-in-out;
+    }
+    @keyframes pulseWarn {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.03); }
+    }
+
+    .drawer-trigger-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      min-height: 38px;
+      padding: 0.35rem 0.7rem;
+      border-radius: 0.75rem;
+      background: var(--purple-soft);
+      border: 1px solid var(--border-lavender);
+      color: #5B21B6;
+      font-size: 0.8rem;
+      font-weight: 500;
+      font-family: inherit;
+      cursor: pointer;
+    }
+    .drawer-trigger-btn:hover { background: #EDE9FE; }
+
+    .count-chip {
+      padding: 0.1rem 0.42rem;
+      border-radius: 0.4rem;
+      background: #FFFFFF;
+      border: 1px solid var(--border-lavender);
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--purple-accent);
+    }
+
+    /* Progress Bar */
+    .progress-track {
+      width: 100%;
+      height: 5px;
+      background: #EDE9FE;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--purple-gradient);
+      transition: width 0.25s ease-out;
+    }
+
+    /* =====================================================================
+       2. ATURAN TIPOGRAFI KETAT & ANTI-COPY PADA SOAL DAN OPSI JAWABAN
+       Wajib tegak (font-style: normal) & tidak tebal (font-weight: 400)
+       ===================================================================== */
+    .anti-copy-zone {
+      -webkit-user-select: none !important;
+      -moz-user-select: none !important;
+      -ms-user-select: none !important;
+      user-select: none !important;
+      -webkit-touch-callout: none !important;
+    }
+
+    .strict-question-text,
+    .strict-question-text *,
+    .strict-option-text,
+    .strict-option-text * {
+      font-style: normal !important;
+      font-weight: 400 !important;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
+      overflow-wrap: break-word;
+      word-break: break-word;
+    }
+
+    .q-meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding-bottom: 0.85rem;
+      margin-bottom: 1.1rem;
+      border-bottom: 1px solid #F3E8FF;
+    }
+
+    .q-number-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.28rem 0.75rem;
+      border-radius: 9999px;
+      background: var(--purple-soft);
+      border: 1px solid var(--border-lavender);
+      color: var(--purple-accent);
+      font-size: 0.78rem;
+      font-weight: 500;
+    }
+
+    .question-body {
+      font-size: 0.98rem;
+      line-height: 1.65;
+      color: #1E293B;
+      margin-bottom: 1.35rem;
+    }
+    @media (min-width: 640px) {
+      .question-body { font-size: 1.05rem; }
+    }
+
+    .options-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+    }
+
+    .option-btn {
+      width: 100%;
+      min-height: 52px;
+      padding: 0.85rem 1rem;
+      border-radius: 1rem;
+      border: 1px solid var(--border-lavender);
+      background: #FFFFFF;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.8rem;
+      transition: border-color 0.12s, background-color 0.12s;
+    }
+    .option-btn:hover {
+      background: rgba(245, 243, 255, 0.55);
+      border-color: #A78BFA;
+    }
+    .option-btn.selected {
+      border: 2px solid #7C3AED;
+      background: rgba(245, 243, 255, 0.95);
+    }
+
+    .option-letter {
+      width: 2rem;
+      height: 2rem;
+      border-radius: 0.65rem;
+      background: var(--purple-soft);
+      border: 1px solid var(--border-lavender);
+      color: #5B21B6;
+      font-size: 0.88rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .option-btn.selected .option-letter {
+      background: var(--purple-gradient);
+      border-color: transparent;
+      color: #FFFFFF;
+    }
+
+    .option-label-text {
+      flex: 1 1 auto;
+      min-width: 0;
+      padding-top: 0.2rem;
+      font-size: 0.95rem;
+      line-height: 1.55;
+      color: #1E293B;
+    }
+    @media (min-width: 640px) {
+      .option-label-text { font-size: 1rem; }
+    }
+
+    /* Sticky Footer Navigasi */
+    .app-footer {
+      flex-shrink: 0;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.96);
+      border-top: 1px solid var(--border-lavender);
+      box-shadow: 0 -4px 12px rgba(124, 58, 237, 0.05);
+      padding-bottom: max(0.85rem, env(safe-area-inset-bottom, 16px));
+      z-index: 25;
+    }
+
+    .footer-row {
+      padding: 0.7rem 0.875rem 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    @media (min-width: 640px) {
+      .footer-row { padding: 0.75rem 1.5rem 0; }
+    }
+
+    .nav-btn-secondary {
+      min-height: 48px;
+      padding: 0.65rem 1.1rem;
+      border-radius: 0.8rem;
+      background: #FFFFFF;
+      border: 1px solid var(--border-lavender);
+      color: #5B21B6;
+      font-size: 0.85rem;
+      font-weight: 500;
+      font-family: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .nav-btn-secondary:hover:not(:disabled) { background: var(--purple-soft); }
+    .nav-btn-secondary:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    .nav-btn-next {
+      min-height: 48px;
+      padding: 0.65rem 1.35rem;
+      border-radius: 0.8rem;
+      border: none;
+      background: var(--purple-gradient);
+      color: #FFFFFF;
+      font-size: 0.85rem;
+      font-weight: 500;
+      font-family: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      box-shadow: 0 4px 12px rgba(124, 58, 237, 0.28);
+    }
+
+    .nav-btn-finish {
+      min-height: 48px;
+      padding: 0.65rem 1.35rem;
+      border-radius: 0.8rem;
+      border: none;
+      background: #059669;
+      color: #FFFFFF;
+      font-size: 0.85rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      box-shadow: 0 4px 12px rgba(5, 150, 105, 0.25);
+    }
+    .nav-btn-finish:hover { background: #047857; }
+
+    /* Result Dashboard */
+    .result-card {
+      text-align: center;
+    }
+
+    .sync-banner {
+      margin-bottom: 1.25rem;
+      padding: 0.75rem 1rem;
+      border-radius: 1rem;
+      background: var(--purple-soft);
+      border: 1px solid var(--border-lavender);
+      color: #5B21B6;
+      font-size: 0.8rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+    }
+    .sync-banner.success {
+      background: #ECFDF5;
+      border-color: #A7F3D0;
+      color: #065F46;
+    }
+    .sync-banner.error {
+      background: #FFF1F2;
+      border-color: #FECDD3;
+      color: #9F1239;
+    }
+    .sync-banner.local {
+      background: #FFFBEB;
+      border-color: #FDE68A;
+      color: #92400E;
+    }
+
+    .retry-btn {
+      padding: 0.35rem 0.75rem;
+      border-radius: 0.6rem;
+      border: none;
+      background: #E11D48;
+      color: #FFFFFF;
+      font-size: 0.75rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .identity-summary {
+      background: rgba(245, 243, 255, 0.88);
+      border: 1px solid var(--border-lavender);
+      border-radius: 1rem;
+      padding: 0.95rem 1.1rem;
+      margin-bottom: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      text-align: left;
+    }
+    @media (min-width: 640px) {
+      .identity-summary {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .score-hero-card {
+      background: var(--purple-gradient);
+      border-radius: 1.25rem;
+      padding: 1.75rem 1.25rem;
+      color: #FFFFFF;
+      margin-bottom: 1.25rem;
+      box-shadow: 0 12px 24px -6px rgba(124, 58, 237, 0.38);
+    }
+    .score-number {
+      font-size: 3.25rem;
+      font-weight: 700;
+      line-height: 1.1;
+      margin: 0.35rem 0;
+    }
+    @media (min-width: 640px) {
+      .score-number { font-size: 3.85rem; }
+    }
+    .predicate-pill {
+      display: inline-flex;
+      align-items: center;
+      margin-top: 0.5rem;
+      padding: 0.38rem 1rem;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      font-size: 0.82rem;
+      font-weight: 500;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.75rem;
+      margin-bottom: 1.35rem;
+    }
+    @media (min-width: 640px) {
+      .stats-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .stat-box {
+      border-radius: 1rem;
+      padding: 0.95rem;
+      border: 1px solid var(--border-lavender);
+      background: rgba(245, 243, 255, 0.85);
+    }
+    .stat-box.correct {
+      background: rgba(236, 253, 245, 0.88);
+      border-color: #A7F3D0;
+    }
+    .stat-box.wrong {
+      background: rgba(255, 241, 242, 0.88);
+      border-color: #FECDD3;
+    }
+
+    /* Centered Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      background: rgba(30, 27, 75, 0.42);
+      backdrop-filter: blur(3px);
+    }
+    .modal-box {
+      width: 100%;
+      max-width: 26rem;
+      background: #FFFFFF;
+      border-radius: 1.25rem;
+      border: 1px solid var(--border-lavender);
+      padding: 1.4rem;
+      box-shadow: 0 20px 35px -10px rgba(30, 27, 75, 0.25);
+    }
+
+    .drawer-grid-5x2 {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 0.55rem;
+      margin-bottom: 1.15rem;
+    }
+    .grid-num-btn {
+      min-height: 46px;
+      border-radius: 0.75rem;
+      border: 1px solid #E2E8F0;
+      background: #F8FAFC;
+      color: #475569;
+      font-size: 0.88rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .grid-num-btn.answered {
+      background: #EDE9FE;
+      border-color: #C4B5FD;
+      color: #5B21B6;
+    }
+    .grid-num-btn.active {
+      background: var(--purple-gradient);
+      border-color: #6D28D9;
+      color: #FFFFFF;
+    }
+
+    @keyframes spinFast {
+      to { transform: rotate(360deg); }
+    }
+    .spin { animation: spinFast 0.8s linear infinite; }
+  </style>
+</head>
+<body>
+
+  <div id="hplc-quiz-app-root">
+
+    <!-- ===================================================================
+         HALAMAN 1: BERANDA (START SCREEN)
+         =================================================================== -->
+    <div id="screen-start" class="screen-shell">
+      <header class="app-header">
+        <div class="container-inner header-row">
+          <div class="clock-pill">
+            <svg width="15" height="15" fill="none" stroke="#7C3AED" stroke-width="2" viewBox="0 0 24 24" style="flex-shrink:0;">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <span class="global-wib-clock"></span>
+          </div>
+
+          <button type="button" class="icon-btn audio-toggle-btn" title="Aktifkan/Matikan Suara" aria-label="Aktifkan atau Matikan Suara">
+            <span class="audio-icon-wrapper"></span>
+          </button>
+        </div>
+      </header>
+
+      <main class="scrollable-main-area">
+        <div class="container-inner main-card">
+          <div class="brand-row">
+            <div class="brand-icon-box">
+              <svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
+              </svg>
+            </div>
+            <div>
+              <h1 class="brand-title">KUIS HPLC</h1>
+              <p class="brand-sub">10 Soal Pilihan Ganda • Durasi 5 Menit</p>
+            </div>
+          </div>
+
+          <div class="two-col-grid">
+            <div class="info-box-purple">
+              <div class="info-title-purple">
+                <svg width="16" height="16" fill="none" stroke="#7C3AED" stroke-width="2" viewBox="0 0 24 24" style="flex-shrink:0;">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                <span>Petunjuk Pengerjaan Singkat</span>
+              </div>
+              <ol class="info-list">
+                <li>Isi Nama Lengkap dan Kelas dengan benar sebelum menekan tombol Mulai.</li>
+                <li>Kuis terdiri dari 10 soal pilihan ganda dengan batas waktu 5 menit.</li>
+                <li>Mahasiswa dapat berpindah antar-nomor soal menggunakan tombol navigasi atau panel daftar nomor soal.</li>
+                <li>Jawaban masih dapat diubah selama waktu pengerjaan belum habis.</li>
+                <li>Klik tombol <strong>Selesaikan Tes</strong> jika seluruh soal telah selesai dikerjakan.</li>
+              </ol>
+            </div>
+
+            <div class="info-box-rose">
+              <div class="info-title-rose">
+                <svg width="16" height="16" fill="none" stroke="#E11D48" stroke-width="2" viewBox="0 0 24 24" style="flex-shrink:0;">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                </svg>
+                <span>Larangan Selama Kuis</span>
+              </div>
+              <ol class="info-list">
+                <li>Dilarang membuka catatan, buku praktikum, atau mencari jawaban melalui internet/AI.</li>
+                <li>Dilarang bekerja sama atau berdiskusi dengan peserta lain selama kuis berlangsung.</li>
+                <li>Dilarang berpindah tab/aplikasi atau me-refresh halaman browser saat kuis berlangsung.</li>
+              </ol>
+            </div>
+          </div>
+
+          <form id="start-form">
+            <div class="two-col-grid" style="margin-bottom:1.15rem;">
+              <div>
+                <label for="input-nama" class="form-label">Nama Mahasiswa <span style="color:#E11D48;">*</span></label>
+                <input type="text" id="input-nama" class="form-input" autocomplete="off" required />
+              </div>
+              <div>
+                <label for="input-kelas" class="form-label">Kelas <span style="color:#E11D48;">*</span></label>
+                <input type="text" id="input-kelas" class="form-input" autocomplete="off" required />
+              </div>
+            </div>
+
+            <button type="submit" id="btn-mulai" class="btn-primary" disabled>
+              <span id="btn-mulai-text">Mulai Kuis</span>
+              <svg id="btn-mulai-icon" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+              </svg>
+            </button>
+          </form>
+        </div>
+      </main>
+    </div>
+
+    <!-- ===================================================================
+         HALAMAN 2: PENGERJAAN KUIS (QUIZ INTERFACE)
+         =================================================================== -->
+    <section id="screen-quiz" class="screen-shell hidden anti-copy-zone">
+      <header class="app-header">
+        <div class="header-top-strip">
+          <div class="container-inner header-strip-row">
+            <div style="display:inline-flex;align-items:center;gap:0.4rem;font-weight:500;min-width:0;">
+              <svg width="14" height="14" fill="none" stroke="#7C3AED" stroke-width="2" viewBox="0 0 24 24" style="flex-shrink:0;">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              <span class="global-wib-clock"></span>
+            </div>
+            <span style="color:#7C3AED;font-size:0.7rem;" class="hide-mobile">Waktu Server WIB</span>
+          </div>
+        </div>
+
+        <div class="container-inner quiz-ctrl-row">
+          <div class="student-badge">
+            <div class="avatar-circle"><span id="header-avatar">F</span></div>
+            <div style="min-width:0;flex:1;">
+              <div id="header-nama" class="truncate-text" style="font-size:0.85rem;font-weight:600;color:#1E293B;">Nama Mahasiswa</div>
+              <div id="header-kelas" class="truncate-text" style="font-size:0.75rem;color:#6D28D9;">Kelas</div>
+            </div>
+          </div>
+
+          <div class="quiz-actions-group">
+            <div id="timer-badge" class="timer-pill">
+              <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              <span id="timer-display">05:00</span>
+            </div>
+
+            <div style="display:flex;align-items:center;gap:0.45rem;">
+              <button type="button" class="icon-btn audio-toggle-btn" title="Suara Efek" aria-label="Aktifkan atau Matikan Suara">
+                <span class="audio-icon-wrapper"></span>
+              </button>
+
+              <button type="button" id="btn-open-drawer" class="drawer-trigger-btn" title="Navigasi Nomor Soal">
+                <svg width="15" height="15" fill="none" stroke="#7C3AED" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
+                </svg>
+                <span>Soal</span>
+                <span id="answered-counter-badge" class="count-chip">0/10</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="progress-track">
+          <div id="quiz-progress-bar" class="progress-fill"></div>
+        </div>
+      </header>
+
+      <main id="quiz-scroll-area" class="scrollable-main-area anti-copy-zone">
+        <div class="container-inner main-card anti-copy-zone">
+          <div class="q-meta-bar">
+            <span class="q-number-pill">Soal <span id="current-q-number" style="margin:0 0.25rem;">1</span> dari 10</span>
+            <span id="q-status-pill" style="font-size:0.75rem;color:#94A3B8;">Belum dijawab</span>
+          </div>
+
+          <!-- Teks Pertanyaan (Wajib tegak & non-bold) -->
+          <div id="question-text" class="strict-question-text question-body anti-copy-zone"></div>
+
+          <!-- Kontainer Opsi A-E (Event Delegation) -->
+          <div id="options-container" class="options-stack anti-copy-zone"></div>
+        </div>
+      </main>
+
+      <footer class="app-footer">
+        <div class="container-inner footer-row">
+          <button type="button" id="btn-prev" class="nav-btn-secondary">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+            </svg>
+            <span>Sebelumnya</span>
+          </button>
+
+          <div style="display:flex;align-items:center;gap:0.5rem;">
+            <button type="button" id="btn-next" class="nav-btn-next">
+              <span>Berikutnya</span>
+              <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+              </svg>
+            </button>
+
+            <button type="button" id="btn-finish" class="nav-btn-finish hidden">
+              <span>Selesaikan Tes</span>
+              <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </footer>
+    </section>
+
+    <!-- ===================================================================
+         HALAMAN 3: REKAP AKHIR (RESULT DASHBOARD)
+         =================================================================== -->
+    <section id="screen-result" class="screen-shell hidden">
+      <header class="app-header">
+        <div class="container-inner header-row">
+          <div class="clock-pill">
+            <svg width="15" height="15" fill="none" stroke="#7C3AED" stroke-width="2" viewBox="0 0 24 24" style="flex-shrink:0;">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <span class="global-wib-clock"></span>
+          </div>
+
+          <button type="button" class="icon-btn audio-toggle-btn" title="Aktifkan/Matikan Suara" aria-label="Aktifkan atau Matikan Suara">
+            <span class="audio-icon-wrapper"></span>
+          </button>
+        </div>
+      </header>
+
+      <main class="scrollable-main-area">
+        <div class="container-inner main-card result-card">
+          <div id="result-badge-reason" class="clock-pill" style="margin-bottom:0.85rem;">
+            <svg width="15" height="15" fill="none" stroke="#7C3AED" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <span>Evaluasi Selesai</span>
+          </div>
+
+          <h2 style="font-size:1.5rem;font-weight:700;color:#0F172A;margin-bottom:1rem;">Hasil Kuis HPLC</h2>
+
+          <div id="db-sync-banner" class="sync-banner">
+            <span id="db-sync-icon" style="display:inline-flex;"></span>
+            <span id="db-sync-text" style="font-weight:500;">Memproses penilaian &amp; menyimpan ke server...</span>
+            <button type="button" id="btn-retry-sync" class="retry-btn hidden">Kirim Ulang</button>
+          </div>
+
+          <div class="identity-summary">
+            <div>
+              <div style="font-size:0.75rem;color:#64748B;">Nama Mahasiswa</div>
+              <div id="result-nama" style="font-size:0.95rem;font-weight:600;color:#1E293B;overflow-wrap:break-word;">-</div>
+            </div>
+            <div>
+              <div style="font-size:0.75rem;color:#64748B;">Kelas</div>
+              <div id="result-kelas" style="display:inline-block;margin-top:0.2rem;padding:0.25rem 0.7rem;border-radius:0.5rem;background:#FFFFFF;border:1px solid #DDD6FE;font-size:0.82rem;font-weight:500;color:#6D28D9;">-</div>
+            </div>
+          </div>
+
+          <div class="score-hero-card">
+            <div style="font-size:0.72rem;text-transform:uppercase;letter-spacing:0.08em;color:#EDE9FE;font-weight:500;">Skor Nilai Akhir</div>
+            <div id="result-score" class="score-number">...</div>
+            <div class="predicate-pill">Predikat: <span id="result-predicate" style="margin-left:0.35rem;font-weight:600;">Menilai...</span></div>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-box">
+              <div style="font-size:0.75rem;color:#6D28D9;margin-bottom:0.25rem;">Durasi Pengerjaan</div>
+              <div id="result-duration" style="font-size:0.92rem;font-weight:600;color:#1E293B;">00 menit 00 detik</div>
+            </div>
+
+            <div class="stat-box correct">
+              <div style="font-size:0.75rem;color:#047857;margin-bottom:0.25rem;">Total Soal Benar</div>
+              <div id="result-correct" style="font-size:1.35rem;font-weight:700;color:#047857;">-</div>
+            </div>
+
+            <div class="stat-box wrong">
+              <div style="font-size:0.75rem;color:#BE123C;margin-bottom:0.25rem;">Total Soal Salah</div>
+              <div id="result-wrong" style="font-size:1.35rem;font-weight:700;color:#BE123C;">-</div>
+            </div>
+          </div>
+
+          <p style="font-size:0.75rem;color:#94A3B8;line-height:1.5;">
+            Terima kasih telah menyelesaikan Kuis HPLC. Silakan dokumentasikan halaman rekap nilai ini jika diperlukan oleh dosen pengampu.
+          </p>
+        </div>
+      </main>
+    </section>
+
+    <!-- ===================================================================
+         MODAL KISI NOMOR SOAL 1-10 (EVENT DELEGATION)
+         =================================================================== -->
+    <div id="question-drawer-modal" class="modal-backdrop hidden">
+      <div class="modal-box">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:0.75rem;">
+          <h3 style="font-size:1rem;font-weight:700;color:#0F172A;">Navigasi Nomor Soal</h3>
+          <button type="button" id="btn-close-drawer-x" class="icon-btn" aria-label="Tutup Panel">
+            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;gap:0.75rem;font-size:0.75rem;color:#475569;padding-bottom:0.75rem;margin-bottom:0.85rem;border-bottom:1px solid #F3E8FF;">
+          <span style="display:inline-flex;align-items:center;gap:0.35rem;"><span style="width:10px;height:10px;border-radius:50%;background:#6D28D9;"></span> Aktif</span>
+          <span style="display:inline-flex;align-items:center;gap:0.35rem;"><span style="width:10px;height:10px;border-radius:50%;background:#DDD6FE;"></span> Terjawab</span>
+          <span style="display:inline-flex;align-items:center;gap:0.35rem;"><span style="width:10px;height:10px;border-radius:50%;background:#E2E8F0;"></span> Belum</span>
+        </div>
+
+        <div id="drawer-grid" class="drawer-grid-5x2"></div>
+
+        <button type="button" id="btn-close-drawer-bottom" class="nav-btn-secondary" style="width:100%;justify-content:center;">
+          Tutup Panel Nomor
+        </button>
+      </div>
+    </div>
+
+    <!-- ===================================================================
+         MODAL KONFIRMASI SELESAIKAN TES
+         =================================================================== -->
+    <div id="confirm-modal" class="modal-backdrop hidden">
+      <div class="modal-box">
+        <h3 style="font-size:1.08rem;font-weight:700;color:#0F172A;margin-bottom:0.5rem;">Selesaikan Kuis Sekarang?</h3>
+        <p id="confirm-modal-desc" style="font-size:0.85rem;color:#475569;line-height:1.55;margin-bottom:1.35rem;">
+          Pastikan semua jawaban sudah Anda periksa dengan teliti. Setelah dikirim, jawaban tidak dapat diubah kembali.
+        </p>
+        <div style="display:flex;gap:0.6rem;justify-content:flex-end;">
+          <button type="button" id="btn-cancel-finish" class="nav-btn-secondary">Periksa Kembali</button>
+          <button type="button" id="btn-confirm-finish" class="nav-btn-next">Ya, Selesaikan</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================================================================
+         MODAL PERINGATAN KEAMANAN PINDAH TAB (TANPA ANGKA HITUNGAN)
+         =================================================================== -->
+    <div id="security-warning-modal" class="modal-backdrop hidden" style="z-index:70;">
+      <div class="modal-box" style="text-align:center;border:2px solid #FECDD3;">
+        <div style="width:3.25rem;height:3.25rem;margin:0 auto 0.85rem;border-radius:1rem;background:#FFE4E6;color:#E11D48;display:flex;align-items:center;justify-content:center;">
+          <svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+          </svg>
+        </div>
+        <h3 style="font-size:1.08rem;font-weight:700;color:#881337;margin-bottom:0.5rem;">Peringatan Keamanan Ujian</h3>
+        <p style="font-size:0.85rem;color:#334155;line-height:1.55;margin-bottom:1.35rem;">
+          Sistem mendeteksi Anda meninggalkan halaman kuis atau berpindah ke aplikasi/tab lain. Dilarang meninggalkan halaman ujian selama kuis berlangsung. Aktivitas berulang akan menghentikan dan mengirim jawaban Anda secara otomatis.
+        </p>
+        <button type="button" id="btn-close-security" class="btn-primary">Saya Mengerti &amp; Lanjutkan Kuis</button>
+      </div>
+    </div>
+
+    <!-- ===================================================================
+         MODAL NOTIFIKASI AKSES DITOLAK / DUPLIKASI PESERTA
+         =================================================================== -->
+    <div id="access-denied-modal" class="modal-backdrop hidden" style="z-index:70;">
+      <div class="modal-box" style="text-align:center;border-color:#FECDD3;">
+        <div style="width:3.25rem;height:3.25rem;margin:0 auto 0.85rem;border-radius:1rem;background:#FFF1F2;color:#E11D48;display:flex;align-items:center;justify-content:center;">
+          <svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636" />
+          </svg>
+        </div>
+        <h3 style="font-size:1.08rem;font-weight:700;color:#0F172A;margin-bottom:0.5rem;">Akses Kuis Tidak Diizinkan</h3>
+        <p id="access-denied-message" style="font-size:0.85rem;color:#475569;line-height:1.55;margin-bottom:1.35rem;"></p>
+        <button type="button" id="btn-close-denied" class="btn-primary">Tutup Pemberitahuan</button>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- =====================================================================
+       SCRIPT LOGIKA APLIKASI KUIS HPLC (HIGH-PERFORMANCE & ZERO-LAG)
+       ===================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* -------------------------------------------------------------------
+         1. DATA RESMI 10 SOAL DOKUMEN SUMBER (100% PERSIS KATA DEMI KATA)
+            Tanpa kunci jawaban di frontend; urutan opsi A-E statis.
+         ------------------------------------------------------------------- */
+      const BASE_QUIZ_QUESTIONS = [
+        {
+          id: 1,
+          question: "Dalam analisis kuantitatif HPLC, parameter yang paling tepat digunakan untuk menghitung kadar parasetamol adalah …",
+          options: {
+            A: "Waktu retensi karena mencerminkan identitas analit",
+            B: "Tinggi puncak tanpa memperhatikan lebar puncak",
+            C: "Luas area puncak",
+            D: "Tekanan sistem selama elusi",
+            E: "Panjang gelombang maksimum parasetamol"
+          }
+        },
+        {
+          id: 2,
+          question: "Pada tahap penetapan kadar, larutan sampel harus di-degassing sebelum injeksi. Tujuan utama degassing adalah …",
+          options: {
+            A: "Menghilangkan senyawa pengganggu nonpolar",
+            B: "Mencegah terbentuknya gelembung udara yang mengganggu deteksi",
+            C: "Menstabilkan panjang gelombang maksimum",
+            D: "Mempercepat waktu retensi analit",
+            E: "Mengurangi tekanan kolom"
+          }
+        },
+        {
+          id: 3,
+          question: "Analisis menggunakan HPLC cocok digunakan untuk senyawa non-volatile. Berdasarkan prinsip ini, alasan paling mendasar parasetamol dianalisis dengan HPLC adalah …",
+          options: {
+            A: "Parasetamol tidak menyerap sinar UV",
+            B: "Parasetamol stabil pada suhu tinggi",
+            C: "Parasetamol bersifat polar dan tidak mudah menguap",
+            D: "Parasetamol memiliki berat molekul besar",
+            E: "Parasetamol hanya larut dalam metanol"
+          }
+        },
+        {
+          id: 4,
+          question: "Prinsip pemisahan pada Kromatografi Cair Kinerja Tinggi (KCKT/HPLC) terutama didasarkan pada perbedaan …",
+          options: {
+            A: "Berat molekul senyawa",
+            B: "Titik didih senyawa",
+            C: "Warna senyawa",
+            D: "Interaksi analit dengan fase diam dan fase gerak",
+            E: "Tegangan permukaan larutan"
+          }
+        },
+        {
+          id: 5,
+          question: "Fungsi utama fasa diam dalam sistem HPLC adalah …",
+          options: {
+            A: "Menahan analit berdasarkan sifat kimianya",
+            B: "Menghasilkan tekanan tinggi",
+            C: "Mengangkut analit menuju detektor",
+            D: "Mengatur panjang gelombang deteksi",
+            E: "Melarutkan analit sebelum injeksi"
+          }
+        },
+        {
+          id: 6,
+          question: "Parameter berikut yang digunakan untuk identifikasi senyawa dalam HPLC adalah …",
+          options: {
+            A: "Luas area puncak",
+            B: "Tinggi puncak",
+            C: "Volume injeksi",
+            D: "Tekanan sistem",
+            E: "Waktu retensi"
+          }
+        },
+        {
+          id: 7,
+          question: "Pada HPLC fase terbalik, fase diam yang paling umum digunakan adalah …",
+          options: {
+            A: "Silika polar",
+            B: "C18",
+            C: "Alumina",
+            D: "Karbon aktif",
+            E: "Resin penukar ion"
+          }
+        },
+        {
+          id: 8,
+          question: "Tujuan utama pembuatan kurva kalibrasi pada analisis HPLC adalah …",
+          options: {
+            A: "Menentukan waktu retensi analit",
+            B: "Mengetahui panjang gelombang maksimum",
+            C: "Menentukan konsentrasi analit",
+            D: "Mengetahui tekanan kolom optimum",
+            E: "Menguji kestabilan fase gerak"
+          }
+        },
+        {
+          id: 9,
+          question: "Waktu retensi dalam kromatografi cair kinerja tinggi (HPLC) didefinisikan sebagai …",
+          options: {
+            A: "Waktu yang dibutuhkan fase gerak mengalir melalui kolom",
+            B: "Waktu sejak sampel diinjeksi hingga munculnya puncak analit pada detektor",
+            C: "Waktu total analisis satu kromatogram",
+            D: "Waktu yang diperlukan analit untuk terdeteksi pada panjang gelombang maksimum",
+            E: "Waktu yang dibutuhkan kolom untuk mencapai tekanan stabil"
+          }
+        },
+        {
+          id: 10,
+          question: "Pernyataan berikut yang PALING TEPAT mengenai fungsi waktu retensi dalam HPLC adalah …",
+          options: {
+            A: "Digunakan untuk menentukan kadar senyawa secara kuantitatif",
+            B: "Digunakan untuk menentukan batas deteksi metode",
+            C: "Digunakan untuk menghitung nilai recovery",
+            D: "Digunakan sebagai parameter utama untuk identifikasi senyawa",
+            E: "Digunakan untuk menilai presisi analisis"
+          }
+        }
+      ];
+
+      /* -------------------------------------------------------------------
+         2. STATE APLIKASI & STORAGE KEY
+         ------------------------------------------------------------------- */
+      const TOTAL_TIME_SECONDS = 300; // 5 menit
+      const MAX_VIOLATIONS = 3;
+      const STORAGE_BACKUP_KEY = 'KUIS_HPLC_PENDING_PAYLOAD_V1';
+
+      const state = {
+        studentName: '',
+        studentClass: '',
+        questions: [],
+        currentIndex: 0,
+        userAnswersById: {},
+        timeRemaining: TOTAL_TIME_SECONDS,
+        startTimeMs: null,
+        timerInterval: null,
+        isQuizActive: false,
+        isSubmitting: false,
+        isSubmitted: false,
+        isMuted: false,
+        isCheckingParticipant: false,
+        violationCount: 0,
+        lastViolationTime: 0,
+        lastPayload: null
+      };
+
+      /* -------------------------------------------------------------------
+         3. CACHE REFERENSI DOM UTAMA (MINIMAL DOM LOOKUP)
+         ------------------------------------------------------------------- */
+      const DOM = {
+        screenStart: document.getElementById('screen-start'),
+        screenQuiz: document.getElementById('screen-quiz'),
+        screenResult: document.getElementById('screen-result'),
+        startForm: document.getElementById('start-form'),
+        inputNama: document.getElementById('input-nama'),
+        inputKelas: document.getElementById('input-kelas'),
+        btnMulai: document.getElementById('btn-mulai'),
+        btnMulaiText: document.getElementById('btn-mulai-text'),
+        btnMulaiIcon: document.getElementById('btn-mulai-icon'),
+        headerAvatar: document.getElementById('header-avatar'),
+        headerNama: document.getElementById('header-nama'),
+        headerKelas: document.getElementById('header-kelas'),
+        timerBadge: document.getElementById('timer-badge'),
+        timerDisplay: document.getElementById('timer-display'),
+        answeredBadge: document.getElementById('answered-counter-badge'),
+        progressBar: document.getElementById('quiz-progress-bar'),
+        quizScrollArea: document.getElementById('quiz-scroll-area'),
+        currentQNum: document.getElementById('current-q-number'),
+        qStatusPill: document.getElementById('q-status-pill'),
+        questionText: document.getElementById('question-text'),
+        optionsContainer: document.getElementById('options-container'),
+        btnPrev: document.getElementById('btn-prev'),
+        btnNext: document.getElementById('btn-next'),
+        btnFinish: document.getElementById('btn-finish'),
+        drawerModal: document.getElementById('question-drawer-modal'),
+        drawerGrid: document.getElementById('drawer-grid'),
+        confirmModal: document.getElementById('confirm-modal'),
+        confirmDesc: document.getElementById('confirm-modal-desc'),
+        securityModal: document.getElementById('security-warning-modal'),
+        deniedModal: document.getElementById('access-denied-modal'),
+        deniedMsg: document.getElementById('access-denied-message'),
+        syncBanner: document.getElementById('db-sync-banner'),
+        syncIcon: document.getElementById('db-sync-icon'),
+        syncText: document.getElementById('db-sync-text'),
+        btnRetrySync: document.getElementById('btn-retry-sync'),
+        resReasonBadge: document.getElementById('result-badge-reason'),
+        resNama: document.getElementById('result-nama'),
+        resKelas: document.getElementById('result-kelas'),
+        resScore: document.getElementById('result-score'),
+        resPredicate: document.getElementById('result-predicate'),
+        resDuration: document.getElementById('result-duration'),
+        resCorrect: document.getElementById('result-correct'),
+        resWrong: document.getElementById('result-wrong')
+      };
+
+      const clockElements = document.querySelectorAll('.global-wib-clock');
+
+      /* -------------------------------------------------------------------
+         4. NON-BLOCKING GLOBAL WIB CLOCK (INSTANT FALLBACK + ASYNC SYNC)
+         ------------------------------------------------------------------- */
+      const HARI_ID = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+      const BULAN_ID = [
+        'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
+        'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
+      ];
+
+      // Inisialisasi instan dengan offset 0 terhadap Date.now() agar langsung tampil tanpa jeda
+      let serverBaseEpochMs = Date.now();
+      let perfBaseMs = performance.now();
+
+      function formatWIBDateTime(epochMs) {
+        const wibMs = epochMs + (7 * 60 * 60 * 1000);
+        const d = new Date(wibMs);
+        const hari = HARI_ID[d.getUTCDay()];
+        const tanggal = String(d.getUTCDate()).padStart(2, '0');
+        const bulan = BULAN_ID[d.getUTCMonth()];
+        const tahun = d.getUTCFullYear();
+        const jam = String(d.getUTCHours()).padStart(2, '0');
+        const menit = String(d.getUTCMinutes()).padStart(2, '0');
+        return `${hari}, ${tanggal} ${bulan} ${tahun}, ${jam}:${menit} WIB`;
+      }
+
+      function renderGlobalClock() {
+        const currentEpoch = serverBaseEpochMs + (performance.now() - perfBaseMs);
+        const formatted = formatWIBDateTime(currentEpoch);
+        for (let i = 0; i < clockElements.length; i++) {
+          if (clockElements[i].textContent !== formatted) {
+            clockElements[i].textContent = formatted;
+          }
+        }
+      }
+
+      async function fetchWithTimeout(url, timeoutMs) {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), timeoutMs);
+        try {
+          const response = await fetch(url, {
+            cache: 'no-store',
+            signal: controller.signal
+          });
+          clearTimeout(timer);
+          return response;
+        } catch (err) {
+          clearTimeout(timer);
+          throw err;
+        }
+      }
+
+      async function syncGlobalWIBClock() {
+        // 1. Primary API: timeapi.io (timeout 2.5 detik)
+        try {
+          const t0 = performance.now();
+          const res = await fetchWithTimeout('https://timeapi.io/api/Time/current/zone?timeZone=Asia/Jakarta', 2500);
+          if (res.ok) {
+            const data = await res.json();
+            const rttHalf = (performance.now() - t0) / 2;
+            const utcEpoch = Date.UTC(
+              data.year, data.month - 1, data.day,
+              data.hour, data.minute, data.seconds, data.milliSeconds || 0
+            ) - (7 * 60 * 60 * 1000);
+            if (!Number.isNaN(utcEpoch)) {
+              serverBaseEpochMs = utcEpoch + rttHalf;
+              perfBaseMs = performance.now();
+              renderGlobalClock();
+              return;
+            }
+          }
+        } catch (e) {
+          // Lanjut ke API cadangan
+        }
+
+        // 2. Secondary API: worldtimeapi.org (timeout 2.5 detik)
+        try {
+          const t0 = performance.now();
+          const res = await fetchWithTimeout('https://worldtimeapi.org/api/timezone/Asia/Jakarta', 2500);
+          if (res.ok) {
+            const data = await res.json();
+            const rttHalf = (performance.now() - t0) / 2;
+            const epoch = (typeof data.unixtime === 'number')
+              ? data.unixtime * 1000
+              : Date.parse(data.utc_datetime || data.datetime);
+            if (!Number.isNaN(epoch)) {
+              serverBaseEpochMs = epoch + rttHalf;
+              perfBaseMs = performance.now();
+              renderGlobalClock();
+              return;
+            }
+          }
+        } catch (e) {
+          // Tetap berjalan mulus dengan fallback lokal
+        }
+      }
+
+      /* -------------------------------------------------------------------
+         5. LAZY AUDIO ENGINE (TONE.JS - INISIALISASI SAAT KLIK PERTAMA)
+         ------------------------------------------------------------------- */
+      let synth = null;
+
+      function ensureSynthReady() {
+        if (state.isMuted || typeof Tone === 'undefined') return null;
+        try {
+          if (Tone.context && Tone.context.state !== 'running') {
+            Tone.start();
+          }
+          if (!synth) {
+            synth = new Tone.PolySynth(Tone.Synth, {
+              oscillator: { type: 'sine' },
+              envelope: { attack: 0.01, decay: 0.1, sustain: 0.04, release: 0.2 }
+            }).toDestination();
+            synth.volume.value = -11;
+          }
+          return synth;
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function playSound(type) {
+        const s = ensureSynthReady();
+        if (!s) return;
+        try {
+          const now = Tone.now();
+          if (type === 'click') {
+            s.triggerAttackRelease('C5', '32n', now);
+          } else if (type === 'select') {
+            s.triggerAttackRelease('E5', '32n', now);
+            s.triggerAttackRelease('G5', '32n', now + 0.045);
+          } else if (type === 'warning') {
+            s.triggerAttackRelease('A4', '16n', now);
+            s.triggerAttackRelease('F4', '16n', now + 0.09);
+          } else if (type === 'finish') {
+            s.triggerAttackRelease('C5', '16n', now);
+            s.triggerAttackRelease('E5', '16n', now + 0.09);
+            s.triggerAttackRelease('G5', '16n', now + 0.18);
+            s.triggerAttackRelease('C6', '8n', now + 0.27);
+          }
+        } catch (e) {
+          // Abaikan error audio
+        }
+      }
+
+      function updateAudioIcons() {
+        const onSVG = '<svg width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" /></svg>';
+        const offSVG = '<svg width="19" height="19" fill="none" stroke="#E11D48" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" /><path stroke-linecap="round" stroke-linejoin="round" d="M17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2" /></svg>';
+        document.querySelectorAll('.audio-icon-wrapper').forEach(el => {
+          el.innerHTML = state.isMuted ? offSVG : onSVG;
+        });
+      }
+
+      /* -------------------------------------------------------------------
+         6. FISHER-YATES SHUFFLE (ACAK SOAL SAJA, OPSI A-E TETAP STATIS)
+         ------------------------------------------------------------------- */
+      function shuffleQuestionsOnly(list) {
+        const arr = list.map(q => ({
+          id: q.id,
+          question: q.question,
+          options: q.options
+        }));
+        for (let i = arr.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = arr[i];
+          arr[i] = arr[j];
+          arr[j] = tmp;
+        }
+        return arr;
+      }
+
+      /* -------------------------------------------------------------------
+         7. ZERO-LAG SECURITY (SINGLE LISTENER & DEBOUNCED TAB DETECTOR)
+         ------------------------------------------------------------------- */
+      function handleViolationTrigger() {
+        if (!state.isQuizActive || state.isSubmitted || state.isSubmitting) return;
+
+        const now = Date.now();
+        // Debounce 280ms mencegah visibilitychange + blur terhitung ganda
+        if (now - state.lastViolationTime < 280) return;
+        state.lastViolationTime = now;
+
+        state.violationCount += 1;
+        if (state.violationCount >= MAX_VIOLATIONS) {
+          DOM.securityModal.classList.add('hidden');
+          submitQuiz('violation');
+        } else {
+          playSound('warning');
+          DOM.securityModal.classList.remove('hidden');
+        }
+      }
+
+      function setupZeroLagSecurity() {
+        // Satu listener terpusat untuk blokir klik kanan & clipboard saat kuis aktif
+        const preventWhenActive = (e) => {
+          if (state.isQuizActive && !state.isSubmitted) {
+            e.preventDefault();
+          }
+        };
+        document.addEventListener('contextmenu', preventWhenActive);
+        document.addEventListener('copy', preventWhenActive);
+        document.addEventListener('cut', preventWhenActive);
+        document.addEventListener('paste', preventWhenActive);
+        document.addEventListener('dragstart', preventWhenActive);
+
+        // Satu listener terpusat untuk shortcut DevTools / Source / Print / Save / Copy
+        document.addEventListener('keydown', (e) => {
+          if (!state.isQuizActive || state.isSubmitted) return;
+          const k = (e.key || '').toLowerCase();
+          const mod = e.ctrlKey || e.metaKey;
+
+          if (e.key === 'F12' || e.keyCode === 123 ||
+              (e.ctrlKey && e.shiftKey && (k === 'i' || k === 'j' || k === 'c')) ||
+              (e.metaKey && e.altKey && (k === 'i' || k === 'j' || k === 'c' || k === 'u')) ||
+              (mod && (k === 'u' || k === 's' || k === 'p' || k === 'c'))) {
+            e.preventDefault();
+          }
+        });
+
+        // Deteksi perpindahan tab / keluar aplikasi
+        document.addEventListener('visibilitychange', () => {
+          if (document.hidden) handleViolationTrigger();
+        });
+        window.addEventListener('blur', handleViolationTrigger);
+      }
+
+      /* -------------------------------------------------------------------
+         8. START SCREEN & SINGLE ATTEMPT CHECK
+         ------------------------------------------------------------------- */
+      function validateInputs() {
+        if (state.isCheckingParticipant) return;
+        const ok = DOM.inputNama.value.trim().length > 0 && DOM.inputKelas.value.trim().length > 0;
+        DOM.btnMulai.disabled = !ok;
+      }
+
+      function setStartLoading(loading) {
+        state.isCheckingParticipant = loading;
+        DOM.inputNama.disabled = loading;
+        DOM.inputKelas.disabled = loading;
+
+        if (loading) {
+          DOM.btnMulai.disabled = true;
+          DOM.btnMulaiText.textContent = 'Memeriksa data peserta...';
+          DOM.btnMulaiIcon.innerHTML = '<circle opacity="0.25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path opacity="0.75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path>';
+          DOM.btnMulaiIcon.classList.add('spin');
+        } else {
+          DOM.btnMulaiText.textContent = 'Mulai Kuis';
+          DOM.btnMulaiIcon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />';
+          DOM.btnMulaiIcon.classList.remove('spin');
+          validateInputs();
+        }
+      }
+
+      function startQuizSession(nama, kelas) {
+        state.studentName = nama;
+        state.studentClass = kelas;
+        state.questions = shuffleQuestionsOnly(BASE_QUIZ_QUESTIONS);
+        state.currentIndex = 0;
+        state.userAnswersById = {};
+        state.timeRemaining = TOTAL_TIME_SECONDS;
+        state.startTimeMs = Date.now();
+        state.isQuizActive = true;
+        state.isSubmitting = false;
+        state.isSubmitted = false;
+        state.violationCount = 0;
+        state.lastViolationTime = 0;
+
+        DOM.headerNama.textContent = nama;
+        DOM.headerKelas.textContent = kelas;
+        DOM.headerAvatar.textContent = nama.charAt(0).toUpperCase();
+
+        DOM.screenStart.classList.add('hidden');
+        DOM.screenQuiz.classList.remove('hidden');
+
+        renderCurrentQuestion();
+        renderDrawerGrid();
+        updateProgressUI();
+        startTimer();
+      }
+
+      /* -------------------------------------------------------------------
+         9. RENDER SOAL & EVENT DELEGATION (0ms LAG PERPINDAHAN SOAL)
+         ------------------------------------------------------------------- */
+      function renderCurrentQuestion() {
+        const q = state.questions[state.currentIndex];
+        const selectedOpt = state.userAnswersById[q.id] || null;
+
+        DOM.currentQNum.textContent = state.currentIndex + 1;
+        if (selectedOpt) {
+          DOM.qStatusPill.textContent = `Terjawab (${selectedOpt})`;
+          DOM.qStatusPill.style.cssText = 'font-size:0.75rem;font-weight:500;color:#6D28D9;background:#F3E8FF;border:1px solid #DDD6FE;padding:0.2rem 0.6rem;border-radius:9999px;';
+        } else {
+          DOM.qStatusPill.textContent = 'Belum dijawab';
+          DOM.qStatusPill.style.cssText = 'font-size:0.75rem;color:#94A3B8;';
+        }
+
+        DOM.questionText.textContent = q.question;
+
+        const keys = ['A', 'B', 'C', 'D', 'E'];
+        let html = '';
+        for (let i = 0; i < keys.length; i++) {
+          const k = keys[i];
+          const selClass = selectedOpt === k ? ' selected' : '';
+          html += `
+            <button type="button" class="option-btn${selClass}" data-option="${k}">
+              <span class="option-letter strict-option-text">${k}</span>
+              <span class="strict-option-text option-label-text">${q.options[k]}</span>
+            </button>
+          `;
+        }
+        DOM.optionsContainer.innerHTML = html;
+
+        DOM.btnPrev.disabled = state.currentIndex === 0;
+        const isLast = state.currentIndex === state.questions.length - 1;
+        const allAnswered = Object.keys(state.userAnswersById).length === state.questions.length;
+
+        if (isLast) {
+          DOM.btnNext.classList.add('hidden');
+          DOM.btnFinish.classList.remove('hidden');
+        } else {
+          DOM.btnNext.classList.remove('hidden');
+          if (allAnswered) {
+            DOM.btnFinish.classList.remove('hidden');
+          } else {
+            DOM.btnFinish.classList.add('hidden');
+          }
+        }
+      }
+
+      function renderDrawerGrid() {
+        let html = '';
+        for (let i = 0; i < state.questions.length; i++) {
+          const qId = state.questions[i].id;
+          let cls = 'grid-num-btn';
+          if (i === state.currentIndex) {
+            cls += ' active';
+          } else if (state.userAnswersById[qId]) {
+            cls += ' answered';
+          }
+          html += `<button type="button" class="${cls}" data-qindex="${i}">${i + 1}</button>`;
+        }
+        DOM.drawerGrid.innerHTML = html;
+      }
+
+      function updateProgressUI() {
+        const answeredCount = Object.keys(state.userAnswersById).length;
+        const total = state.questions.length;
+        DOM.progressBar.style.width = `${Math.round((answeredCount / total) * 100)}%`;
+        DOM.answeredBadge.textContent = `${answeredCount}/${total}`;
+      }
+
+      /* -------------------------------------------------------------------
+         10. TIMER 5 MENIT & AUTO-SUBMIT
+         ------------------------------------------------------------------- */
+      function formatMMSS(sec) {
+        const m = Math.floor(sec / 60);
+        const s = sec % 60;
+        return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+      }
+
+      function startTimer() {
+        DOM.timerDisplay.textContent = formatMMSS(state.timeRemaining);
+        state.timerInterval = setInterval(() => {
+          if (state.isSubmitted || state.isSubmitting) {
+            clearInterval(state.timerInterval);
+            return;
+          }
+
+          state.timeRemaining -= 1;
+          if (state.timeRemaining <= 0) {
+            state.timeRemaining = 0;
+            DOM.timerDisplay.textContent = '00:00';
+            clearInterval(state.timerInterval);
+            submitQuiz('timeout');
+            return;
+          }
+
+          DOM.timerDisplay.textContent = formatMMSS(state.timeRemaining);
+          if (state.timeRemaining <= 30) {
+            DOM.timerBadge.classList.add('warning');
+            if (state.timeRemaining === 30 || state.timeRemaining <= 10) {
+              playSound('warning');
+            }
+          }
+        }, 1000);
+      }
+
+      /* -------------------------------------------------------------------
+         11. OPTIMISTIC UI, SESSIONSTORAGE BACKUP & PENGIRIMAN KE GAS
+         ------------------------------------------------------------------- */
+      function updateSyncBanner(type, text) {
+        DOM.syncBanner.className = 'sync-banner' + (type !== 'saving' ? ' ' + type : '');
+        DOM.syncText.textContent = text;
+        DOM.btnRetrySync.classList.add('hidden');
+
+        if (type === 'saving') {
+          DOM.syncIcon.innerHTML = '<svg class="spin" width="16" height="16" fill="none" viewBox="0 0 24 24"><circle opacity="0.25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path opacity="0.75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path></svg>';
+        } else if (type === 'success') {
+          DOM.syncIcon.innerHTML = '<svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>';
+        } else if (type === 'error') {
+          DOM.syncIcon.innerHTML = '<svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>';
+          DOM.btnRetrySync.classList.remove('hidden');
+        } else {
+          DOM.syncIcon.innerHTML = '<svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>';
+        }
+      }
+
+      function saveSessionBackup(payload) {
+        try {
+          sessionStorage.setItem(STORAGE_BACKUP_KEY, JSON.stringify(payload));
+        } catch (e) {
+          // Abaikan jika sessionStorage dibatasi browser
+        }
+      }
+
+      function clearSessionBackup() {
+        try {
+          sessionStorage.removeItem(STORAGE_BACKUP_KEY);
+        } catch (e) {
+          // Abaikan
+        }
+      }
+
+      function transmitPayloadToGAS(payload) {
+        if (!payload) return;
+        saveSessionBackup(payload);
+
+        if (typeof google === 'undefined' || !google.script || !google.script.run) {
+          updateSyncBanner('local', 'Mode pratinjau lokal: penilaian server aktif otomatis saat dijalankan via Google Apps Script.');
+          DOM.resScore.textContent = '-';
+          DOM.resPredicate.textContent = 'Menunggu Server GAS';
+          return;
+        }
+
+        updateSyncBanner('saving', 'Memproses penilaian & menyimpan ke server...');
+
+        google.script.run
+          .withSuccessHandler((res) => {
+            if (res && res.success && res.result) {
+              clearSessionBackup();
+              const r = res.result;
+              DOM.resScore.textContent = r.nilaiAkhir;
+              DOM.resPredicate.textContent = r.predikat;
+              DOM.resCorrect.textContent = r.totalBenar;
+              DOM.resWrong.textContent = r.totalSalah;
+              updateSyncBanner('success', 'Hasil telah dinilai server dan tersimpan otomatis ke database');
+            } else {
+              const msg = (res && res.message) ? res.message : 'Gagal menyimpan hasil ke server.';
+              updateSyncBanner('error', msg);
+              if (res && res.duplicate) {
+                clearSessionBackup();
+                DOM.btnRetrySync.classList.add('hidden');
+              }
+            }
+          })
+          .withFailureHandler((err) => {
+            const msg = (err && err.message) ? err.message : 'Gangguan koneksi jaringan.';
+            updateSyncBanner('error', 'Gagal terhubung ke server: ' + msg);
+          })
+          .submitDanNilaiKuis(payload);
+      }
+
+      function submitQuiz(submitMode) {
+        if (state.isSubmitting || state.isSubmitted) return;
+        state.isSubmitting = true;
+        state.isSubmitted = true;
+        state.isQuizActive = false;
+
+        if (state.timerInterval) {
+          clearInterval(state.timerInterval);
+        }
+
+        DOM.drawerModal.classList.add('hidden');
+        DOM.confirmModal.classList.add('hidden');
+        DOM.securityModal.classList.add('hidden');
+        playSound('finish');
+
+        const elapsedSec = Math.min(
+          TOTAL_TIME_SECONDS,
+          Math.max(1, Math.round((Date.now() - state.startTimeMs) / 1000))
+        );
+        const mins = Math.floor(elapsedSec / 60);
+        const secs = elapsedSec % 60;
+        const formattedDuration = `${String(mins).padStart(2, '0')} menit ${String(secs).padStart(2, '0')} detik`;
+
+        // Optimistic UI: langsung tampilkan layar rekap & durasi tanpa lag
+        DOM.resNama.textContent = state.studentName;
+        DOM.resKelas.textContent = state.studentClass;
+        DOM.resDuration.textContent = formattedDuration;
+        DOM.resScore.textContent = '...';
+        DOM.resPredicate.textContent = 'Menilai...';
+        DOM.resCorrect.textContent = '-';
+        DOM.resWrong.textContent = '-';
+
+        if (submitMode === 'timeout') {
+          DOM.resReasonBadge.innerHTML = '<svg width="15" height="15" fill="none" stroke="#D97706" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg><span>Waktu Habis — Jawaban Terkirim Otomatis</span>';
+          DOM.resReasonBadge.style.cssText = 'margin-bottom:0.85rem;background:#FFFBEB;border-color:#FDE68A;color:#B45309;';
+        } else if (submitMode === 'violation') {
+          DOM.resReasonBadge.innerHTML = '<svg width="15" height="15" fill="none" stroke="#E11D48" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" /></svg><span>Sesi Dihentikan Otomatis — Terdeteksi Meninggalkan Halaman Kuis</span>';
+          DOM.resReasonBadge.style.cssText = 'margin-bottom:0.85rem;background:#FFF1F2;border-color:#FECDD3;color:#BE123C;';
+        }
+
+        DOM.screenQuiz.classList.add('hidden');
+        DOM.screenResult.classList.remove('hidden');
+
+        state.lastPayload = {
+          nama: state.studentName,
+          kelas: state.studentClass,
+          jawaban: { ...state.userAnswersById },
+          durasi: formattedDuration,
+          jumlahPelanggaran: state.violationCount,
+          submitMode: submitMode
+        };
+
+        transmitPayloadToGAS(state.lastPayload);
+      }
+
+      /* -------------------------------------------------------------------
+         12. REGISTRASI EVENT LISTENERS & EVENT DELEGATION
+         ------------------------------------------------------------------- */
+      function bindEvents() {
+        DOM.inputNama.addEventListener('input', validateInputs);
+        DOM.inputKelas.addEventListener('input', validateInputs);
+
+        // Toggle Audio pada seluruh header
+        document.querySelectorAll('.audio-toggle-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.isMuted = !state.isMuted;
+            updateAudioIcons();
+            if (!state.isMuted) playSound('click');
+          });
+        });
+
+        // Submit Form Beranda & Cek Duplikasi Peserta
+        DOM.startForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          if (state.isCheckingParticipant) return;
+          const nama = DOM.inputNama.value.trim();
+          const kelas = DOM.inputKelas.value.trim();
+          if (!nama || !kelas) return;
+
+          playSound('click');
+
+          if (typeof google !== 'undefined' && google.script && google.script.run) {
+            setStartLoading(true);
+            google.script.run
+              .withSuccessHandler((res) => {
+                setStartLoading(false);
+                if (res && res.allowed) {
+                  startQuizSession(nama, kelas);
+                } else {
+                  playSound('warning');
+                  DOM.deniedMsg.textContent = (res && res.message)
+                    ? res.message
+                    : 'Peserta dengan nama dan kelas ini sudah pernah mengerjakan Kuis HPLC.';
+                  DOM.deniedModal.classList.remove('hidden');
+                }
+              })
+              .withFailureHandler((err) => {
+                setStartLoading(false);
+                playSound('warning');
+                const msg = (err && err.message) ? err.message : 'Gangguan koneksi internet.';
+                DOM.deniedMsg.textContent = 'Gagal terhubung ke server verifikasi: ' + msg + '. Silakan coba lagi.';
+                DOM.deniedModal.classList.remove('hidden');
+              })
+              .cekPesertaSudahMengerjakan(nama, kelas);
+          } else {
+            startQuizSession(nama, kelas);
+          }
+        });
+
+        // Event Delegation pada Opsi Jawaban A-E (1 Listener untuk semua opsi)
+        DOM.optionsContainer.addEventListener('click', (e) => {
+          const btn = e.target.closest('.option-btn');
+          if (!btn || !state.isQuizActive || state.isSubmitted) return;
+          const optKey = btn.getAttribute('data-option');
+          if (!optKey) return;
+
+          const currentQId = state.questions[state.currentIndex].id;
+          state.userAnswersById[currentQId] = optKey;
+          playSound('select');
+          renderCurrentQuestion();
+          updateProgressUI();
+        });
+
+        // Event Delegation pada Grid Nomor 1-10 (1 Listener untuk 10 tombol)
+        DOM.drawerGrid.addEventListener('click', (e) => {
+          const btn = e.target.closest('.grid-num-btn');
+          if (!btn) return;
+          const idx = Number(btn.getAttribute('data-qindex'));
+          if (!Number.isNaN(idx)) {
+            state.currentIndex = idx;
+            playSound('click');
+            renderCurrentQuestion();
+            DOM.drawerModal.classList.add('hidden');
+            DOM.quizScrollArea.scrollTo({ top: 0, behavior: 'smooth' });
+          }
+        });
+
+        // Navigasi Bawah & Modal
+        DOM.btnPrev.addEventListener('click', () => {
+          if (state.currentIndex > 0) {
+            state.currentIndex -= 1;
+            playSound('click');
+            renderCurrentQuestion();
+            DOM.quizScrollArea.scrollTo({ top: 0, behavior: 'smooth' });
+          }
+        });
+
+        DOM.btnNext.addEventListener('click', () => {
+          if (state.currentIndex < state.questions.length - 1) {
+            state.currentIndex += 1;
+            playSound('click');
+            renderCurrentQuestion();
+            DOM.quizScrollArea.scrollTo({ top: 0, behavior: 'smooth' });
+          }
+        });
+
+        DOM.btnFinish.addEventListener('click', () => {
+          playSound('click');
+          const unanswered = state.questions.length - Object.keys(state.userAnswersById).length;
+          DOM.confirmDesc.textContent = unanswered > 0
+            ? `Masih terdapat ${unanswered} soal yang belum Anda jawab. Apakah Anda yakin ingin menyelesaikan kuis sekarang?`
+            : 'Semua 10 soal telah terjawab. Apakah Anda yakin ingin mengakhiri dan mengirim jawaban sekarang?';
+          DOM.confirmModal.classList.remove('hidden');
+        });
+
+        document.getElementById('btn-open-drawer').addEventListener('click', () => {
+          playSound('click');
+          renderDrawerGrid();
+          DOM.drawerModal.classList.remove('hidden');
+        });
+
+        const closeDrawer = () => DOM.drawerModal.classList.add('hidden');
+        document.getElementById('btn-close-drawer-x').addEventListener('click', closeDrawer);
+        document.getElementById('btn-close-drawer-bottom').addEventListener('click', closeDrawer);
+        DOM.drawerModal.addEventListener('click', (e) => {
+          if (e.target === DOM.drawerModal) closeDrawer();
+        });
+
+        document.getElementById('btn-cancel-finish').addEventListener('click', () => {
+          playSound('click');
+          DOM.confirmModal.classList.add('hidden');
+        });
+        document.getElementById('btn-confirm-finish').addEventListener('click', () => submitQuiz('manual'));
+
+        document.getElementById('btn-close-security').addEventListener('click', () => {
+          DOM.securityModal.classList.add('hidden');
+        });
+        document.getElementById('btn-close-denied').addEventListener('click', () => {
+          playSound('click');
+          DOM.deniedModal.classList.add('hidden');
+        });
+
+        DOM.btnRetrySync.addEventListener('click', () => {
+          playSound('click');
+          if (state.lastPayload) {
+            transmitPayloadToGAS(state.lastPayload);
+          }
+        });
+      }
+
+      /* -------------------------------------------------------------------
+         13. EKSEKUSI INISIALISASI INSTAN
+         ------------------------------------------------------------------- */
+      renderGlobalClock();
+      setInterval(renderGlobalClock, 1000);
+      syncGlobalWIBClock();
+
+      updateAudioIcons();
+      validateInputs();
+      bindEvents();
+      setupZeroLagSecurity();
+    })();
+  </script>
+</body>
+</html>
