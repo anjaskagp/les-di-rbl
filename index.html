@@ -177,7 +177,7 @@
       overflow-x: hidden;
       -webkit-overflow-scrolling: touch;
       overscroll-behavior-y: contain;
-      padding: 1rem 0.875rem calc(1.5rem + env(safe-area-inset-bottom, 16px));
+      padding: 1rem 0.875rem calc(1.75rem + env(safe-area-inset-bottom, 16px));
       display: flex;
       flex-direction: column;
     }
@@ -308,6 +308,132 @@
       box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.15);
     }
 
+    /* =====================================================================
+       CAMERA VERIFICATION CARD STYLES
+       ===================================================================== */
+    .camera-verify-card {
+      background: rgba(245, 243, 255, 0.65);
+      border: 1.5px dashed #C4B5FD;
+      border-radius: 1rem;
+      padding: 1rem;
+      margin-bottom: 1.25rem;
+      text-align: center;
+      transition: border-color 0.2s, background-color 0.2s;
+    }
+    .camera-verify-card.verified {
+      border-style: solid;
+      border-color: #6EE7B7;
+      background: rgba(236, 253, 245, 0.55);
+    }
+
+    .camera-viewport-wrap {
+      position: relative;
+      width: 100%;
+      max-width: 340px;
+      aspect-ratio: 4 / 3;
+      margin: 0.65rem auto;
+      border-radius: 0.9rem;
+      overflow: hidden;
+      background: #1E1B4B;
+      border: 2px solid #7C3AED;
+      box-shadow: 0 8px 20px -6px rgba(30, 27, 75, 0.35);
+    }
+
+    .camera-video-feed {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scaleX(-1);
+      display: block;
+    }
+
+    .camera-face-guide {
+      position: absolute;
+      inset: 14% 24%;
+      border: 2px dashed rgba(255, 255, 255, 0.72);
+      border-radius: 50%;
+      pointer-events: none;
+      box-shadow: 0 0 0 9999px rgba(15, 23, 42, 0.22);
+    }
+
+    .camera-photo-preview {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .camera-actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      margin-top: 0.75rem;
+    }
+
+    .btn-camera-outline {
+      min-height: 44px;
+      padding: 0.6rem 1.15rem;
+      border-radius: 0.75rem;
+      border: 1px solid #7C3AED;
+      background: #FFFFFF;
+      color: #5B21B6;
+      font-size: 0.84rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      transition: background-color 0.15s;
+    }
+    .btn-camera-outline:hover:not(:disabled) { background: #EDE9FE; }
+    .btn-camera-outline:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .btn-camera-capture {
+      min-height: 44px;
+      padding: 0.6rem 1.25rem;
+      border-radius: 0.75rem;
+      border: none;
+      background: #059669;
+      color: #FFFFFF;
+      font-size: 0.84rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      box-shadow: 0 4px 12px rgba(5, 150, 105, 0.28);
+    }
+    .btn-camera-capture:hover { background: #047857; }
+
+    .camera-error-msg {
+      margin-top: 0.6rem;
+      padding: 0.55rem 0.75rem;
+      border-radius: 0.65rem;
+      background: #FFF1F2;
+      border: 1px solid #FECDD3;
+      color: #BE123C;
+      font-size: 0.76rem;
+      line-height: 1.45;
+    }
+
+    .verified-badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.28rem 0.75rem;
+      border-radius: 9999px;
+      background: #D1FAE5;
+      color: #065F46;
+      font-size: 0.74rem;
+      font-weight: 600;
+    }
+
     .btn-primary {
       width: 100%;
       min-height: 50px;
@@ -360,8 +486,8 @@
     }
 
     .avatar-circle {
-      width: 2.1rem;
-      height: 2.1rem;
+      width: 2.25rem;
+      height: 2.25rem;
       border-radius: 0.7rem;
       background: var(--purple-gradient);
       color: #FFFFFF;
@@ -371,6 +497,13 @@
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
+      overflow: hidden;
+      border: 1.5px solid #C4B5FD;
+    }
+    .avatar-circle img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
     }
 
     .truncate-text {
@@ -702,7 +835,7 @@
       margin-bottom: 1.25rem;
       display: flex;
       flex-direction: column;
-      gap: 0.5rem;
+      gap: 0.75rem;
       text-align: left;
     }
     @media (min-width: 640px) {
@@ -711,6 +844,15 @@
         align-items: center;
         justify-content: space-between;
       }
+    }
+
+    .result-photo-thumb {
+      width: 3.5rem;
+      height: 3.5rem;
+      border-radius: 0.8rem;
+      object-fit: cover;
+      border: 2px solid #7C3AED;
+      flex-shrink: 0;
     }
 
     .score-hero-card {
@@ -831,7 +973,7 @@
   <div id="hplc-quiz-app-root">
 
     <!-- ===================================================================
-         HALAMAN 1: BERANDA (START SCREEN)
+         HALAMAN 1: BERANDA & VERIFIKASI KAMERA (START SCREEN)
          =================================================================== -->
     <div id="screen-start" class="screen-shell">
       <header class="app-header">
@@ -872,7 +1014,7 @@
                 <span>Petunjuk Pengerjaan Singkat</span>
               </div>
               <ol class="info-list">
-                <li>Isi Nama Lengkap dan Kelas dengan benar sebelum menekan tombol Mulai.</li>
+                <li>Isi Nama Lengkap dan Kelas, lalu klik <strong>Buka Kamera</strong> untuk memverifikasi foto wajah Anda sebelum memulai kuis.</li>
                 <li>Kuis terdiri dari 10 soal pilihan ganda dengan batas waktu 5 menit.</li>
                 <li>Mahasiswa dapat berpindah antar-nomor soal menggunakan tombol navigasi atau panel daftar nomor soal.</li>
                 <li>Jawaban masih dapat diubah selama waktu pengerjaan belum habis.</li>
@@ -896,7 +1038,7 @@
           </div>
 
           <form id="start-form">
-            <div class="two-col-grid" style="margin-bottom:1.15rem;">
+            <div class="two-col-grid" style="margin-bottom:1rem;">
               <div>
                 <label for="input-nama" class="form-label">Nama Mahasiswa <span style="color:#E11D48;">*</span></label>
                 <input type="text" id="input-nama" class="form-input" autocomplete="off" required />
@@ -904,6 +1046,67 @@
               <div>
                 <label for="input-kelas" class="form-label">Kelas <span style="color:#E11D48;">*</span></label>
                 <input type="text" id="input-kelas" class="form-input" autocomplete="off" required />
+              </div>
+            </div>
+
+            <!-- Bagian Wajib Verifikasi Kamera Mahasiswa -->
+            <div id="camera-verify-card" class="camera-verify-card">
+              <div style="display:flex;align-items:center;justify-content:center;gap:0.45rem;margin-bottom:0.35rem;">
+                <svg width="18" height="18" fill="none" stroke="#6D28D9" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+                <span style="font-size:0.86rem;font-weight:600;color:#1E1B4B;">Verifikasi Foto Mahasiswa <span style="color:#E11D48;">*</span></span>
+              </div>
+
+              <p id="camera-helper-text" style="font-size:0.77rem;color:#475569;line-height:1.45;">
+                Klik tombol <strong>Buka Kamera</strong> di bawah ini dan pastikan wajah Anda terlihat jelas di dalam bingkai sebelum memulai ujian.
+              </p>
+
+              <!-- Viewport Live Video Kamera -->
+              <div id="camera-live-wrapper" class="camera-viewport-wrap hidden">
+                <video id="camera-video" class="camera-video-feed" autoplay playsinline muted></video>
+                <div class="camera-face-guide"></div>
+              </div>
+
+              <!-- Viewport Hasil Foto Terverifikasi -->
+              <div id="camera-preview-wrapper" class="camera-viewport-wrap hidden" style="border-color:#059669;">
+                <img id="camera-photo-img" class="camera-photo-preview" alt="Foto Verifikasi Mahasiswa" />
+              </div>
+
+              <div id="camera-verified-status" class="hidden" style="margin-top:0.55rem;">
+                <span class="verified-badge-pill">
+                  <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                  </svg>
+                  <span>Foto Verifikasi Berhasil Diambil</span>
+                </span>
+              </div>
+
+              <div id="camera-error-box" class="camera-error-msg hidden"></div>
+
+              <div class="camera-actions-row">
+                <button type="button" id="btn-open-camera" class="btn-camera-outline">
+                  <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                  </svg>
+                  <span>Buka Kamera</span>
+                </button>
+
+                <button type="button" id="btn-capture-photo" class="btn-camera-capture hidden">
+                  <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
+                    <circle cx="12" cy="13" r="3" />
+                  </svg>
+                  <span>Ambil Foto Verifikasi</span>
+                </button>
+
+                <button type="button" id="btn-retake-photo" class="btn-camera-outline hidden">
+                  <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                  </svg>
+                  <span>Foto Ulang</span>
+                </button>
               </div>
             </div>
 
@@ -937,7 +1140,7 @@
 
         <div class="container-inner quiz-ctrl-row">
           <div class="student-badge">
-            <div class="avatar-circle"><span id="header-avatar">F</span></div>
+            <div class="avatar-circle" id="header-avatar-box"><span id="header-avatar">F</span></div>
             <div style="min-width:0;flex:1;">
               <div id="header-nama" class="truncate-text" style="font-size:0.85rem;font-weight:600;color:#1E293B;">Nama Mahasiswa</div>
               <div id="header-kelas" class="truncate-text" style="font-size:0.75rem;color:#6D28D9;">Kelas</div>
@@ -980,10 +1183,7 @@
             <span id="q-status-pill" style="font-size:0.75rem;color:#94A3B8;">Belum dijawab</span>
           </div>
 
-          <!-- Teks Pertanyaan (Wajib tegak & non-bold) -->
           <div id="question-text" class="strict-question-text question-body anti-copy-zone"></div>
-
-          <!-- Kontainer Opsi A-E (Event Delegation) -->
           <div id="options-container" class="options-stack anti-copy-zone"></div>
         </div>
       </main>
@@ -1048,14 +1248,17 @@
 
           <div id="db-sync-banner" class="sync-banner">
             <span id="db-sync-icon" style="display:inline-flex;"></span>
-            <span id="db-sync-text" style="font-weight:500;">Memproses penilaian &amp; menyimpan ke server...</span>
+            <span id="db-sync-text" style="font-weight:500;">Memproses penilaian &amp; menyimpan foto ke folder Google Drive...</span>
             <button type="button" id="btn-retry-sync" class="retry-btn hidden">Kirim Ulang</button>
           </div>
 
           <div class="identity-summary">
-            <div>
-              <div style="font-size:0.75rem;color:#64748B;">Nama Mahasiswa</div>
-              <div id="result-nama" style="font-size:0.95rem;font-weight:600;color:#1E293B;overflow-wrap:break-word;">-</div>
+            <div style="display:flex;align-items:center;gap:0.85rem;">
+              <img id="result-photo-img" class="result-photo-thumb hidden" alt="Foto Mahasiswa" />
+              <div>
+                <div style="font-size:0.75rem;color:#64748B;">Nama Mahasiswa</div>
+                <div id="result-nama" style="font-size:0.95rem;font-weight:600;color:#1E293B;overflow-wrap:break-word;">-</div>
+              </div>
             </div>
             <div>
               <div style="font-size:0.75rem;color:#64748B;">Kelas</div>
@@ -1094,7 +1297,7 @@
     </section>
 
     <!-- ===================================================================
-         MODAL KISI NOMOR SOAL 1-10 (EVENT DELEGATION)
+         MODAL KISI NOMOR SOAL 1-10
          =================================================================== -->
     <div id="question-drawer-modal" class="modal-backdrop hidden">
       <div class="modal-box">
@@ -1138,7 +1341,7 @@
     </div>
 
     <!-- ===================================================================
-         MODAL PERINGATAN KEAMANAN PINDAH TAB (TANPA ANGKA HITUNGAN)
+         MODAL PERINGATAN KEAMANAN PINDAH TAB
          =================================================================== -->
     <div id="security-warning-modal" class="modal-backdrop hidden" style="z-index:70;">
       <div class="modal-box" style="text-align:center;border:2px solid #FECDD3;">
@@ -1174,7 +1377,7 @@
   </div>
 
   <!-- =====================================================================
-       SCRIPT LOGIKA APLIKASI KUIS HPLC (TERHUBUNG KE GOOGLE APPS SCRIPT API)
+       SCRIPT LOGIKA APLIKASI KUIS HPLC (KAMERA VERIFIKASI + APPS SCRIPT API)
        ===================================================================== -->
   <script>
     (function () {
@@ -1192,8 +1395,7 @@
       }
 
       /* -------------------------------------------------------------------
-         1. DATA RESMI 10 SOAL DOKUMEN SUMBER (100% PERSIS KATA DEMI KATA)
-            Tanpa kunci jawaban di frontend; urutan opsi A-E statis.
+         1. DATA RESMI 10 SOAL DOKUMEN SUMBER
          ------------------------------------------------------------------- */
       const BASE_QUIZ_QUESTIONS = [
         {
@@ -1313,11 +1515,13 @@
          ------------------------------------------------------------------- */
       const TOTAL_TIME_SECONDS = 300; // 5 menit
       const MAX_VIOLATIONS = 3;
-      const STORAGE_BACKUP_KEY = 'KUIS_HPLC_PENDING_PAYLOAD_V1';
+      const STORAGE_BACKUP_KEY = 'KUIS_HPLC_PENDING_PAYLOAD_V3';
 
       const state = {
         studentName: '',
         studentClass: '',
+        photoBase64: '',
+        cameraStream: null,
         questions: [],
         currentIndex: 0,
         userAnswersById: {},
@@ -1344,9 +1548,21 @@
         startForm: document.getElementById('start-form'),
         inputNama: document.getElementById('input-nama'),
         inputKelas: document.getElementById('input-kelas'),
+        cameraCard: document.getElementById('camera-verify-card'),
+        cameraHelperText: document.getElementById('camera-helper-text'),
+        cameraLiveWrap: document.getElementById('camera-live-wrapper'),
+        cameraVideo: document.getElementById('camera-video'),
+        cameraPreviewWrap: document.getElementById('camera-preview-wrapper'),
+        cameraPhotoImg: document.getElementById('camera-photo-img'),
+        cameraVerifiedStatus: document.getElementById('camera-verified-status'),
+        cameraErrorBox: document.getElementById('camera-error-box'),
+        btnOpenCamera: document.getElementById('btn-open-camera'),
+        btnCapturePhoto: document.getElementById('btn-capture-photo'),
+        btnRetakePhoto: document.getElementById('btn-retake-photo'),
         btnMulai: document.getElementById('btn-mulai'),
         btnMulaiText: document.getElementById('btn-mulai-text'),
         btnMulaiIcon: document.getElementById('btn-mulai-icon'),
+        headerAvatarBox: document.getElementById('header-avatar-box'),
         headerAvatar: document.getElementById('header-avatar'),
         headerNama: document.getElementById('header-nama'),
         headerKelas: document.getElementById('header-kelas'),
@@ -1374,6 +1590,7 @@
         syncText: document.getElementById('db-sync-text'),
         btnRetrySync: document.getElementById('btn-retry-sync'),
         resReasonBadge: document.getElementById('result-badge-reason'),
+        resPhotoImg: document.getElementById('result-photo-img'),
         resNama: document.getElementById('result-nama'),
         resKelas: document.getElementById('result-kelas'),
         resScore: document.getElementById('result-score'),
@@ -1528,7 +1745,123 @@
       }
 
       /* -------------------------------------------------------------------
-         6. FISHER-YATES SHUFFLE (ACAK SOAL SAJA, OPSI A-E TETAP STATIS)
+         6. MODUL KAMERA VERIFIKASI MAHASISWA (WEBRTC + CANVAS KOMPRESI)
+         ------------------------------------------------------------------- */
+      function stopCameraStream() {
+        if (state.cameraStream) {
+          state.cameraStream.getTracks().forEach(track => track.stop());
+          state.cameraStream = null;
+        }
+        DOM.cameraVideo.srcObject = null;
+      }
+
+      function showCameraError(msg) {
+        DOM.cameraErrorBox.textContent = msg;
+        DOM.cameraErrorBox.classList.remove('hidden');
+      }
+
+      function clearCameraError() {
+        DOM.cameraErrorBox.textContent = '';
+        DOM.cameraErrorBox.classList.add('hidden');
+      }
+
+      async function openStudentCamera() {
+        clearCameraError();
+        playSound('click');
+
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+          showCameraError('Browser atau perangkat Anda tidak mendukung akses kamera. Gunakan Google Chrome atau Safari versi terbaru melalui HTTPS.');
+          return;
+        }
+
+        DOM.btnOpenCamera.disabled = true;
+        DOM.btnRetakePhoto.disabled = true;
+
+        try {
+          stopCameraStream();
+          const stream = await navigator.mediaDevices.getUserMedia({
+            video: {
+              facingMode: 'user',
+              width: { ideal: 640 },
+              height: { ideal: 480 }
+            },
+            audio: false
+          });
+
+          state.cameraStream = stream;
+          state.photoBase64 = '';
+          DOM.cameraVideo.srcObject = stream;
+          await DOM.cameraVideo.play();
+
+          DOM.cameraCard.classList.remove('verified');
+          DOM.cameraPreviewWrap.classList.add('hidden');
+          DOM.cameraVerifiedStatus.classList.add('hidden');
+          DOM.cameraLiveWrap.classList.remove('hidden');
+          DOM.cameraHelperText.textContent = 'Posisikan wajah Anda di tengah bingkai oval, lalu tekan tombol Ambil Foto Verifikasi.';
+
+          DOM.btnOpenCamera.classList.add('hidden');
+          DOM.btnRetakePhoto.classList.add('hidden');
+          DOM.btnCapturePhoto.classList.remove('hidden');
+          validateInputs();
+        } catch (err) {
+          playSound('warning');
+          let msg = 'Gagal mengakses kamera. Pastikan izin kamera telah diaktifkan pada pengaturan browser.';
+          if (err && err.name === 'NotAllowedError') {
+            msg = 'Izin kamera ditolak. Klik ikon gembok/kamera di bilah alamat browser, pilih "Izinkan" (Allow) untuk Kamera, lalu klik Buka Kamera kembali.';
+          } else if (err && err.name === 'NotFoundError') {
+            msg = 'Perangkat kamera tidak ditemukan pada laptop/HP Anda.';
+          } else if (err && err.name === 'NotReadableError') {
+            msg = 'Kamera sedang digunakan oleh aplikasi lain (Zoom/Meet/Kamera). Tutup aplikasi tersebut lalu coba lagi.';
+          }
+          showCameraError(msg);
+        } finally {
+          DOM.btnOpenCamera.disabled = false;
+          DOM.btnRetakePhoto.disabled = false;
+        }
+      }
+
+      function captureVerificationPhoto() {
+        if (!state.cameraStream || !DOM.cameraVideo.videoWidth) {
+          showCameraError('Kamera belum siap. Tunggu sebentar lalu tekan Ambil Foto kembali.');
+          return;
+        }
+
+        playSound('select');
+        clearCameraError();
+
+        const vidW = DOM.cameraVideo.videoWidth;
+        const vidH = DOM.cameraVideo.videoHeight;
+        const targetW = 480;
+        const targetH = Math.round((vidH / vidW) * targetW);
+
+        const canvas = document.createElement('canvas');
+        canvas.width = targetW;
+        canvas.height = targetH;
+        const ctx = canvas.getContext('2d');
+
+        ctx.drawImage(DOM.cameraVideo, 0, 0, targetW, targetH);
+
+        const dataUrl = canvas.toDataURL('image/jpeg', 0.72);
+        state.photoBase64 = dataUrl;
+
+        stopCameraStream();
+
+        DOM.cameraPhotoImg.src = dataUrl;
+        DOM.cameraLiveWrap.classList.add('hidden');
+        DOM.cameraPreviewWrap.classList.remove('hidden');
+        DOM.cameraVerifiedStatus.classList.remove('hidden');
+        DOM.cameraCard.classList.add('verified');
+        DOM.cameraHelperText.textContent = 'Foto verifikasi telah siap. Foto akan tersimpan otomatis ke folder Google Drive Anda saat kuis selesai.';
+
+        DOM.btnCapturePhoto.classList.add('hidden');
+        DOM.btnOpenCamera.classList.add('hidden');
+        DOM.btnRetakePhoto.classList.remove('hidden');
+
+        validateInputs();
+      }
+
+      /* -------------------------------------------------------------------
+         7. FISHER-YATES SHUFFLE
          ------------------------------------------------------------------- */
       function shuffleQuestionsOnly(list) {
         const arr = list.map(q => ({
@@ -1546,7 +1879,7 @@
       }
 
       /* -------------------------------------------------------------------
-         7. ZERO-LAG SECURITY (SINGLE LISTENER & DEBOUNCED TAB DETECTOR)
+         8. ZERO-LAG SECURITY
          ------------------------------------------------------------------- */
       function handleViolationTrigger() {
         if (!state.isQuizActive || state.isSubmitted || state.isSubmitting) return;
@@ -1597,18 +1930,20 @@
       }
 
       /* -------------------------------------------------------------------
-         8. START SCREEN & SINGLE ATTEMPT CHECK VIA FETCH GET
+         9. START SCREEN VALIDATION (NAMA + KELAS + FOTO VERIFIKASI)
          ------------------------------------------------------------------- */
       function validateInputs() {
         if (state.isCheckingParticipant) return;
-        const ok = DOM.inputNama.value.trim().length > 0 && DOM.inputKelas.value.trim().length > 0;
-        DOM.btnMulai.disabled = !ok;
+        const hasIdentity = DOM.inputNama.value.trim().length > 0 && DOM.inputKelas.value.trim().length > 0;
+        const hasPhoto = Boolean(state.photoBase64 && state.photoBase64.startsWith('data:image/jpeg'));
+        DOM.btnMulai.disabled = !(hasIdentity && hasPhoto);
       }
 
       function setStartLoading(loading) {
         state.isCheckingParticipant = loading;
         DOM.inputNama.disabled = loading;
         DOM.inputKelas.disabled = loading;
+        DOM.btnRetakePhoto.disabled = loading;
 
         if (loading) {
           DOM.btnMulai.disabled = true;
@@ -1624,6 +1959,7 @@
       }
 
       function startQuizSession(nama, kelas) {
+        stopCameraStream();
         state.studentName = nama;
         state.studentClass = kelas;
         state.questions = shuffleQuestionsOnly(BASE_QUIZ_QUESTIONS);
@@ -1639,7 +1975,12 @@
 
         DOM.headerNama.textContent = nama;
         DOM.headerKelas.textContent = kelas;
-        DOM.headerAvatar.textContent = nama.charAt(0).toUpperCase();
+
+        if (state.photoBase64) {
+          DOM.headerAvatarBox.innerHTML = `<img src="${state.photoBase64}" alt="Foto Peserta" />`;
+        } else {
+          DOM.headerAvatar.textContent = nama.charAt(0).toUpperCase();
+        }
 
         DOM.screenStart.classList.add('hidden');
         DOM.screenQuiz.classList.remove('hidden');
@@ -1651,7 +1992,7 @@
       }
 
       /* -------------------------------------------------------------------
-         9. RENDER SOAL & EVENT DELEGATION
+         10. RENDER SOAL & EVENT DELEGATION
          ------------------------------------------------------------------- */
       function renderCurrentQuestion() {
         const q = state.questions[state.currentIndex];
@@ -1722,7 +2063,7 @@
       }
 
       /* -------------------------------------------------------------------
-         10. TIMER 5 MENIT & AUTO-SUBMIT
+         11. TIMER 5 MENIT & AUTO-SUBMIT
          ------------------------------------------------------------------- */
       function formatMMSS(sec) {
         const m = Math.floor(sec / 60);
@@ -1758,7 +2099,7 @@
       }
 
       /* -------------------------------------------------------------------
-         11. OPTIMISTIC UI, SESSIONSTORAGE BACKUP & PENGIRIMAN VIA FETCH POST
+         12. PENGIRIMAN JAWABAN & FOTO VERIFIKASI VIA FETCH POST
          ------------------------------------------------------------------- */
       function updateSyncBanner(type, text) {
         DOM.syncBanner.className = 'sync-banner' + (type !== 'saving' ? ' ' + type : '');
@@ -1800,17 +2141,16 @@
           return;
         }
 
-        updateSyncBanner('saving', 'Memproses penilaian & menyimpan ke server...');
+        updateSyncBanner('saving', 'Memproses penilaian & mengunggah foto ke folder Google Drive...');
 
         try {
           const response = await fetchWithTimeout(GAS_WEB_APP_URL, {
             method: 'POST',
             headers: {
-              // text/plain menghindari CORS preflight OPTIONS pada Google Apps Script
               'Content-Type': 'text/plain;charset=utf-8'
             },
             body: JSON.stringify(payload)
-          }, 20000);
+          }, 25000);
 
           if (!response.ok) {
             throw new Error('HTTP status ' + response.status);
@@ -1825,7 +2165,7 @@
             DOM.resPredicate.textContent = r.predikat;
             DOM.resCorrect.textContent = r.totalBenar;
             DOM.resWrong.textContent = r.totalSalah;
-            updateSyncBanner('success', 'Hasil telah dinilai server dan tersimpan otomatis ke Google Sheets');
+            updateSyncBanner('success', 'Hasil penilaian & foto verifikasi telah tersimpan otomatis ke Google Drive dan Google Sheets');
           } else {
             const msg = (res && res.message) ? res.message : 'Gagal menyimpan hasil ke server.';
             updateSyncBanner('error', msg);
@@ -1867,6 +2207,10 @@
 
         DOM.resNama.textContent = state.studentName;
         DOM.resKelas.textContent = state.studentClass;
+        if (state.photoBase64) {
+          DOM.resPhotoImg.src = state.photoBase64;
+          DOM.resPhotoImg.classList.remove('hidden');
+        }
         DOM.resDuration.textContent = formattedDuration;
         DOM.resScore.textContent = '...';
         DOM.resPredicate.textContent = 'Menilai...';
@@ -1887,6 +2231,7 @@
         state.lastPayload = {
           nama: state.studentName,
           kelas: state.studentClass,
+          fotoBase64: state.photoBase64,
           jawaban: { ...state.userAnswersById },
           durasi: formattedDuration,
           jumlahPelanggaran: state.violationCount,
@@ -1897,11 +2242,16 @@
       }
 
       /* -------------------------------------------------------------------
-         12. REGISTRASI EVENT LISTENERS & EVENT DELEGATION
+         13. REGISTRASI EVENT LISTENERS & EVENT DELEGATION
          ------------------------------------------------------------------- */
       function bindEvents() {
         DOM.inputNama.addEventListener('input', validateInputs);
         DOM.inputKelas.addEventListener('input', validateInputs);
+
+        // Event tombol kamera verifikasi
+        DOM.btnOpenCamera.addEventListener('click', openStudentCamera);
+        DOM.btnCapturePhoto.addEventListener('click', captureVerificationPhoto);
+        DOM.btnRetakePhoto.addEventListener('click', openStudentCamera);
 
         document.querySelectorAll('.audio-toggle-btn').forEach(btn => {
           btn.addEventListener('click', () => {
@@ -1917,7 +2267,7 @@
           if (state.isCheckingParticipant) return;
           const nama = DOM.inputNama.value.trim();
           const kelas = DOM.inputKelas.value.trim();
-          if (!nama || !kelas) return;
+          if (!nama || !kelas || !state.photoBase64) return;
 
           playSound('click');
 
@@ -2052,7 +2402,7 @@
       }
 
       /* -------------------------------------------------------------------
-         13. EKSEKUSI INISIALISASI INSTAN
+         14. EKSEKUSI INISIALISASI INSTAN
          ------------------------------------------------------------------- */
       renderGlobalClock();
       setInterval(renderGlobalClock, 1000);
