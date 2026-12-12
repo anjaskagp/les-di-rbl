@@ -1174,11 +1174,22 @@
   </div>
 
   <!-- =====================================================================
-       SCRIPT LOGIKA APLIKASI KUIS HPLC (HIGH-PERFORMANCE & ZERO-LAG)
+       SCRIPT LOGIKA APLIKASI KUIS HPLC (TERHUBUNG KE GOOGLE APPS SCRIPT API)
        ===================================================================== -->
   <script>
     (function () {
       'use strict';
+
+      /* -------------------------------------------------------------------
+         0. KONFIGURASI URL API GOOGLE APPS SCRIPT (WAJIB DIISI URL /exec)
+         ------------------------------------------------------------------- */
+      const GAS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbzZ4AQjyaEWewBPwdJ4gvTlxID8xQpMMFt-aOMMsPtLG8HN6uQukUivkS1_Wj2CF-PrPA/exec";
+
+      function isGasConfigured() {
+        return typeof GAS_WEB_APP_URL === 'string' &&
+               GAS_WEB_APP_URL.startsWith('https://script.google.com/macros/s/') &&
+               GAS_WEB_APP_URL.endsWith('/exec');
+      }
 
       /* -------------------------------------------------------------------
          1. DATA RESMI 10 SOAL DOKUMEN SUMBER (100% PERSIS KATA DEMI KATA)
@@ -1324,7 +1335,7 @@
       };
 
       /* -------------------------------------------------------------------
-         3. CACHE REFERENSI DOM UTAMA (MINIMAL DOM LOOKUP)
+         3. CACHE REFERENSI DOM UTAMA
          ------------------------------------------------------------------- */
       const DOM = {
         screenStart: document.getElementById('screen-start'),
@@ -1375,7 +1386,7 @@
       const clockElements = document.querySelectorAll('.global-wib-clock');
 
       /* -------------------------------------------------------------------
-         4. NON-BLOCKING GLOBAL WIB CLOCK (INSTANT FALLBACK + ASYNC SYNC)
+         4. NON-BLOCKING GLOBAL WIB CLOCK
          ------------------------------------------------------------------- */
       const HARI_ID = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
       const BULAN_ID = [
@@ -1383,7 +1394,6 @@
         'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
       ];
 
-      // Inisialisasi instan dengan offset 0 terhadap Date.now() agar langsung tampil tanpa jeda
       let serverBaseEpochMs = Date.now();
       let perfBaseMs = performance.now();
 
@@ -1409,12 +1419,12 @@
         }
       }
 
-      async function fetchWithTimeout(url, timeoutMs) {
+      async function fetchWithTimeout(url, options, timeoutMs) {
         const controller = new AbortController();
         const timer = setTimeout(() => controller.abort(), timeoutMs);
         try {
           const response = await fetch(url, {
-            cache: 'no-store',
+            ...options,
             signal: controller.signal
           });
           clearTimeout(timer);
@@ -1426,10 +1436,9 @@
       }
 
       async function syncGlobalWIBClock() {
-        // 1. Primary API: timeapi.io (timeout 2.5 detik)
         try {
           const t0 = performance.now();
-          const res = await fetchWithTimeout('https://timeapi.io/api/Time/current/zone?timeZone=Asia/Jakarta', 2500);
+          const res = await fetchWithTimeout('https://timeapi.io/api/Time/current/zone?timeZone=Asia/Jakarta', { cache: 'no-store' }, 2500);
           if (res.ok) {
             const data = await res.json();
             const rttHalf = (performance.now() - t0) / 2;
@@ -1444,14 +1453,11 @@
               return;
             }
           }
-        } catch (e) {
-          // Lanjut ke API cadangan
-        }
+        } catch (e) {}
 
-        // 2. Secondary API: worldtimeapi.org (timeout 2.5 detik)
         try {
           const t0 = performance.now();
-          const res = await fetchWithTimeout('https://worldtimeapi.org/api/timezone/Asia/Jakarta', 2500);
+          const res = await fetchWithTimeout('https://worldtimeapi.org/api/timezone/Asia/Jakarta', { cache: 'no-store' }, 2500);
           if (res.ok) {
             const data = await res.json();
             const rttHalf = (performance.now() - t0) / 2;
@@ -1462,16 +1468,13 @@
               serverBaseEpochMs = epoch + rttHalf;
               perfBaseMs = performance.now();
               renderGlobalClock();
-              return;
             }
           }
-        } catch (e) {
-          // Tetap berjalan mulus dengan fallback lokal
-        }
+        } catch (e) {}
       }
 
       /* -------------------------------------------------------------------
-         5. LAZY AUDIO ENGINE (TONE.JS - INISIALISASI SAAT KLIK PERTAMA)
+         5. LAZY AUDIO ENGINE (TONE.JS)
          ------------------------------------------------------------------- */
       let synth = null;
 
@@ -1513,9 +1516,7 @@
             s.triggerAttackRelease('G5', '16n', now + 0.18);
             s.triggerAttackRelease('C6', '8n', now + 0.27);
           }
-        } catch (e) {
-          // Abaikan error audio
-        }
+        } catch (e) {}
       }
 
       function updateAudioIcons() {
@@ -1551,7 +1552,6 @@
         if (!state.isQuizActive || state.isSubmitted || state.isSubmitting) return;
 
         const now = Date.now();
-        // Debounce 280ms mencegah visibilitychange + blur terhitung ganda
         if (now - state.lastViolationTime < 280) return;
         state.lastViolationTime = now;
 
@@ -1566,7 +1566,6 @@
       }
 
       function setupZeroLagSecurity() {
-        // Satu listener terpusat untuk blokir klik kanan & clipboard saat kuis aktif
         const preventWhenActive = (e) => {
           if (state.isQuizActive && !state.isSubmitted) {
             e.preventDefault();
@@ -1578,7 +1577,6 @@
         document.addEventListener('paste', preventWhenActive);
         document.addEventListener('dragstart', preventWhenActive);
 
-        // Satu listener terpusat untuk shortcut DevTools / Source / Print / Save / Copy
         document.addEventListener('keydown', (e) => {
           if (!state.isQuizActive || state.isSubmitted) return;
           const k = (e.key || '').toLowerCase();
@@ -1592,7 +1590,6 @@
           }
         });
 
-        // Deteksi perpindahan tab / keluar aplikasi
         document.addEventListener('visibilitychange', () => {
           if (document.hidden) handleViolationTrigger();
         });
@@ -1600,7 +1597,7 @@
       }
 
       /* -------------------------------------------------------------------
-         8. START SCREEN & SINGLE ATTEMPT CHECK
+         8. START SCREEN & SINGLE ATTEMPT CHECK VIA FETCH GET
          ------------------------------------------------------------------- */
       function validateInputs() {
         if (state.isCheckingParticipant) return;
@@ -1654,7 +1651,7 @@
       }
 
       /* -------------------------------------------------------------------
-         9. RENDER SOAL & EVENT DELEGATION (0ms LAG PERPINDAHAN SOAL)
+         9. RENDER SOAL & EVENT DELEGATION
          ------------------------------------------------------------------- */
       function renderCurrentQuestion() {
         const q = state.questions[state.currentIndex];
@@ -1761,7 +1758,7 @@
       }
 
       /* -------------------------------------------------------------------
-         11. OPTIMISTIC UI, SESSIONSTORAGE BACKUP & PENGIRIMAN KE GAS
+         11. OPTIMISTIC UI, SESSIONSTORAGE BACKUP & PENGIRIMAN VIA FETCH POST
          ------------------------------------------------------------------- */
       function updateSyncBanner(type, text) {
         DOM.syncBanner.className = 'sync-banner' + (type !== 'saving' ? ' ' + type : '');
@@ -1783,56 +1780,66 @@
       function saveSessionBackup(payload) {
         try {
           sessionStorage.setItem(STORAGE_BACKUP_KEY, JSON.stringify(payload));
-        } catch (e) {
-          // Abaikan jika sessionStorage dibatasi browser
-        }
+        } catch (e) {}
       }
 
       function clearSessionBackup() {
         try {
           sessionStorage.removeItem(STORAGE_BACKUP_KEY);
-        } catch (e) {
-          // Abaikan
-        }
+        } catch (e) {}
       }
 
-      function transmitPayloadToGAS(payload) {
+      async function transmitPayloadToGAS(payload) {
         if (!payload) return;
         saveSessionBackup(payload);
 
-        if (typeof google === 'undefined' || !google.script || !google.script.run) {
-          updateSyncBanner('local', 'Mode pratinjau lokal: penilaian server aktif otomatis saat dijalankan via Google Apps Script.');
+        if (!isGasConfigured()) {
+          updateSyncBanner('local', 'URL Google Apps Script belum diisi pada kode index.html (GAS_WEB_APP_URL).');
           DOM.resScore.textContent = '-';
-          DOM.resPredicate.textContent = 'Menunggu Server GAS';
+          DOM.resPredicate.textContent = 'Menunggu Konfigurasi API';
           return;
         }
 
         updateSyncBanner('saving', 'Memproses penilaian & menyimpan ke server...');
 
-        google.script.run
-          .withSuccessHandler((res) => {
-            if (res && res.success && res.result) {
+        try {
+          const response = await fetchWithTimeout(GAS_WEB_APP_URL, {
+            method: 'POST',
+            headers: {
+              // text/plain menghindari CORS preflight OPTIONS pada Google Apps Script
+              'Content-Type': 'text/plain;charset=utf-8'
+            },
+            body: JSON.stringify(payload)
+          }, 20000);
+
+          if (!response.ok) {
+            throw new Error('HTTP status ' + response.status);
+          }
+
+          const res = await response.json();
+
+          if (res && res.success && res.result) {
+            clearSessionBackup();
+            const r = res.result;
+            DOM.resScore.textContent = r.nilaiAkhir;
+            DOM.resPredicate.textContent = r.predikat;
+            DOM.resCorrect.textContent = r.totalBenar;
+            DOM.resWrong.textContent = r.totalSalah;
+            updateSyncBanner('success', 'Hasil telah dinilai server dan tersimpan otomatis ke Google Sheets');
+          } else {
+            const msg = (res && res.message) ? res.message : 'Gagal menyimpan hasil ke server.';
+            updateSyncBanner('error', msg);
+            if (res && res.duplicate) {
               clearSessionBackup();
-              const r = res.result;
-              DOM.resScore.textContent = r.nilaiAkhir;
-              DOM.resPredicate.textContent = r.predikat;
-              DOM.resCorrect.textContent = r.totalBenar;
-              DOM.resWrong.textContent = r.totalSalah;
-              updateSyncBanner('success', 'Hasil telah dinilai server dan tersimpan otomatis ke database');
-            } else {
-              const msg = (res && res.message) ? res.message : 'Gagal menyimpan hasil ke server.';
-              updateSyncBanner('error', msg);
-              if (res && res.duplicate) {
-                clearSessionBackup();
-                DOM.btnRetrySync.classList.add('hidden');
-              }
+              DOM.btnRetrySync.classList.add('hidden');
             }
-          })
-          .withFailureHandler((err) => {
-            const msg = (err && err.message) ? err.message : 'Gangguan koneksi jaringan.';
-            updateSyncBanner('error', 'Gagal terhubung ke server: ' + msg);
-          })
-          .submitDanNilaiKuis(payload);
+          }
+        } catch (err) {
+          const msg = (err && err.name === 'AbortError')
+            ? 'Waktu koneksi habis (timeout).'
+            : ((err && err.message) ? err.message : 'Gangguan koneksi jaringan.');
+          updateSyncBanner('error', 'Gagal terhubung ke server: ' + msg);
+        }
       }
 
       function submitQuiz(submitMode) {
@@ -1858,7 +1865,6 @@
         const secs = elapsedSec % 60;
         const formattedDuration = `${String(mins).padStart(2, '0')} menit ${String(secs).padStart(2, '0')} detik`;
 
-        // Optimistic UI: langsung tampilkan layar rekap & durasi tanpa lag
         DOM.resNama.textContent = state.studentName;
         DOM.resKelas.textContent = state.studentClass;
         DOM.resDuration.textContent = formattedDuration;
@@ -1897,7 +1903,6 @@
         DOM.inputNama.addEventListener('input', validateInputs);
         DOM.inputKelas.addEventListener('input', validateInputs);
 
-        // Toggle Audio pada seluruh header
         document.querySelectorAll('.audio-toggle-btn').forEach(btn => {
           btn.addEventListener('click', () => {
             state.isMuted = !state.isMuted;
@@ -1906,8 +1911,8 @@
           });
         });
 
-        // Submit Form Beranda & Cek Duplikasi Peserta
-        DOM.startForm.addEventListener('submit', (e) => {
+        // Submit Form Beranda & Cek Duplikasi Peserta via Fetch GET
+        DOM.startForm.addEventListener('submit', async (e) => {
           e.preventDefault();
           if (state.isCheckingParticipant) return;
           const nama = DOM.inputNama.value.trim();
@@ -1916,35 +1921,48 @@
 
           playSound('click');
 
-          if (typeof google !== 'undefined' && google.script && google.script.run) {
-            setStartLoading(true);
-            google.script.run
-              .withSuccessHandler((res) => {
-                setStartLoading(false);
-                if (res && res.allowed) {
-                  startQuizSession(nama, kelas);
-                } else {
-                  playSound('warning');
-                  DOM.deniedMsg.textContent = (res && res.message)
-                    ? res.message
-                    : 'Peserta dengan nama dan kelas ini sudah pernah mengerjakan Kuis HPLC.';
-                  DOM.deniedModal.classList.remove('hidden');
-                }
-              })
-              .withFailureHandler((err) => {
-                setStartLoading(false);
-                playSound('warning');
-                const msg = (err && err.message) ? err.message : 'Gangguan koneksi internet.';
-                DOM.deniedMsg.textContent = 'Gagal terhubung ke server verifikasi: ' + msg + '. Silakan coba lagi.';
-                DOM.deniedModal.classList.remove('hidden');
-              })
-              .cekPesertaSudahMengerjakan(nama, kelas);
-          } else {
-            startQuizSession(nama, kelas);
+          if (!isGasConfigured()) {
+            playSound('warning');
+            DOM.deniedMsg.textContent = 'Konfigurasi server belum diatur: Tempel URL Web App (/exec) pada variabel GAS_WEB_APP_URL di file index.html terlebih dahulu.';
+            DOM.deniedModal.classList.remove('hidden');
+            return;
+          }
+
+          setStartLoading(true);
+          try {
+            const checkUrl = `${GAS_WEB_APP_URL}?action=check&nama=${encodeURIComponent(nama)}&kelas=${encodeURIComponent(kelas)}`;
+            const response = await fetchWithTimeout(checkUrl, {
+              method: 'GET',
+              cache: 'no-store'
+            }, 15000);
+
+            if (!response.ok) {
+              throw new Error('HTTP status ' + response.status);
+            }
+
+            const res = await response.json();
+            setStartLoading(false);
+
+            if (res && res.allowed) {
+              startQuizSession(nama, kelas);
+            } else {
+              playSound('warning');
+              DOM.deniedMsg.textContent = (res && res.message)
+                ? res.message
+                : 'Peserta dengan nama dan kelas ini sudah pernah mengerjakan Kuis HPLC.';
+              DOM.deniedModal.classList.remove('hidden');
+            }
+          } catch (err) {
+            setStartLoading(false);
+            playSound('warning');
+            const msg = (err && err.name === 'AbortError')
+              ? 'Waktu verifikasi habis (timeout).'
+              : ((err && err.message) ? err.message : 'Gangguan koneksi internet.');
+            DOM.deniedMsg.textContent = 'Gagal terhubung ke server verifikasi: ' + msg + ' Silakan coba lagi.';
+            DOM.deniedModal.classList.remove('hidden');
           }
         });
 
-        // Event Delegation pada Opsi Jawaban A-E (1 Listener untuk semua opsi)
         DOM.optionsContainer.addEventListener('click', (e) => {
           const btn = e.target.closest('.option-btn');
           if (!btn || !state.isQuizActive || state.isSubmitted) return;
@@ -1958,7 +1976,6 @@
           updateProgressUI();
         });
 
-        // Event Delegation pada Grid Nomor 1-10 (1 Listener untuk 10 tombol)
         DOM.drawerGrid.addEventListener('click', (e) => {
           const btn = e.target.closest('.grid-num-btn');
           if (!btn) return;
@@ -1972,7 +1989,6 @@
           }
         });
 
-        // Navigasi Bawah & Modal
         DOM.btnPrev.addEventListener('click', () => {
           if (state.currentIndex > 0) {
             state.currentIndex -= 1;
